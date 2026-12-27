@@ -209,9 +209,8 @@ const bagged=b=>{const kind=b&&('less' in b.dataset?'less':'add'),w=b&&b.closest
  $$('[data-qw]',app).forEach(e=>{if(e.closest('.bi'))return;const n=document.createElement('div');n.innerHTML=api.buy(Pr(e.dataset.qw));e.replaceWith(n.firstChild)});
  if(sheetEl&&sheetEl.classList.contains('bag'))$('.body',sheetEl).innerHTML=bagHtml();
  if(at){const n=$$('[data-qw]',app)[at.i];const f=n&&(n.matches('button')?n:$(`[data-${kind}]`,n));f&&f.focus({preventScroll:true})}};
-const openMember=()=>sheet(`<h2 class="st">${S.member?'You’re in the Squad':'Join the Squad'}</h2><p class="tx">As an independent artist, you are my label.</p><div class="tiers"><div class="tier"><b>Free member</b><strong>$0</strong><p>Posts, discussions and the general chat.</p></div><div class="tier hot"><b>Squad member</b><strong>$7 <small>a month</small></strong><p>Unreleased demos and a say in what drops next. Members-only livestreams. Merch giveaways.</p></div></div><button class="buy wide" data-join-squad>${S.member?'Done':'Join for $7 a month'}</button><p class="nt">Or $69 for the year. This is a test site, so joining here takes no payment.</p>`,'mem');
 const openNew=()=>sheet(`<h2 class="st">Start a discussion</h2><form class="nf" data-newt autocomplete="off"><label>Your question or take<textarea name="m" rows="3" maxlength="140" required></textarea></label><div class="opts" role="group" aria-label="Topic">${['Bars','Stories','Vault','Merch'].map((f,i)=>`<button type="button" data-nf="${f}" aria-pressed="${!i}">${f}</button>`).join('')}</div><button class="buy wide">Post it</button></form>`,'new');
-Object.assign(api,{openThread,openProd,openBag,openMember,openNew});
+Object.assign(api,{openThread,openProd,openBag,openNew});
 
 /* sound */
 let au;
@@ -245,9 +244,8 @@ const click=e=>{const b=e.target.closest('button,a,[data-thread],[data-prod]');i
  if(d.want){S.want[d.want]=!S.want[d.want];const p=Pr(d.want);count(`[data-wn="${d.want}"]`,wants(p));api.save('want');api.emit('want',d.want,{v:S.want[d.want]?1:0});$$(`[data-want="${d.want}"]`,app).forEach(x=>{x.setAttribute('aria-pressed',S.want[d.want]);const s=$('span',x);if(s)s.textContent=S.want[d.want]?'Votes':'I’d buy this'});S.want[d.want]&&floatUp('🔥',b);return}
  if(d.opt){const[k,o]=d.opt.split('|');S.opt[k]=o;api.save('opt');$$('[data-opt]',app).forEach(x=>x.setAttribute('aria-pressed',x===b));bagged();return}
  if(d.nf){$$('[data-nf]',app).forEach(x=>x.setAttribute('aria-pressed',x===b));return}
- if('bag' in d)return openBag();if('member' in d)return openMember();if('newthread' in d)return openNew();
+ if('bag' in d)return openBag();if('member' in d)return api.openMember();if('newthread' in d)return openNew();
  if('checkout' in d){const q={};S.bag.forEach(b=>{const p=Pr(b.id),v=typeof p.shop==='object'?p.shop[b.o]:p.shop;q[v]=(q[v]||0)+1});window.open('https://lukegawne.com/cart/'+Object.entries(q).map(([v,n])=>v+':'+n).join(','),'_blank','noopener');return}
- if('joinSquad' in d){if(S.member)return close();S.member=true;api.save('member');app.classList.add('member');close();toast('You’re in. No payment taken.');mock.onMember&&mock.onMember();return}
  if(d.chan){S.chan=d.chan;const c=D.channels.find(c=>c.id===d.chan);c.n=0;refreshMsgs();mock.onChan&&mock.onChan();return}
  if(d.sort){S.sort=d.sort;return refreshThreads()}if(d.flair){S.flair=d.flair;return refreshThreads()}
  if(d.reply!==undefined){const f=$('.comp.stick',sheetEl),c=findC(d.reply);f.dataset.to=d.reply;f.elements.m.placeholder='Reply to '+(c.by==='me'?'yourself':nm(c.by));f.elements.m.focus();return}
@@ -277,7 +275,7 @@ api.open=async(id,host)=>{const [m]=await Promise.all([load(id),api.ready]);api.
  if(m.font&&!$(`link[data-f="${id}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.dataset.f=id;l.href='https://fonts.googleapis.com/css2?'+m.font+'&display=swap';document.head.append(l)}
  if(!$(`style[data-s="${id}"]`)){const s=document.createElement('style');s.dataset.s=id;s.textContent=m.css;document.head.append(s)}
  app=document.createElement('div');app.className='app m-'+id+(S.member?' member':'');app.innerHTML=m.html(api);host.replaceChildren(app);app.addEventListener('click',click);app.addEventListener('submit',submit);app.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-thread][tabindex],[data-prod][tabindex]')){e.preventDefault();e.target.click()}});
- m.mount&&m.mount(app,api);api.feed();rs&&rs.disconnect();rs=new ResizeObserver(()=>app&&api.resized());rs.observe(app);refreshMsgs();const a0=app;document.fonts&&document.fonts.ready.then(()=>{if(app===a0)$$('[data-msgs]',app).forEach(e=>{if(e.closest('[data-noauto]'))return;const s=e.closest('[data-scroll]');if(s&&!e.closest('.str'))s.scrollTop=s.scrollHeight})});api.go(m.start||'feed',{force:1});paint();return m};
+ m.mount&&m.mount(app,api);api.feed();(window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>api.openMember.warm().catch(()=>{}));rs&&rs.disconnect();rs=new ResizeObserver(()=>app&&api.resized());rs.observe(app);refreshMsgs();const a0=app;document.fonts&&document.fonts.ready.then(()=>{if(app===a0)$$('[data-msgs]',app).forEach(e=>{if(e.closest('[data-noauto]'))return;const s=e.closest('[data-scroll]');if(s&&!e.closest('.str'))s.scrollTop=s.scrollHeight})});api.go(m.start||'feed',{force:1});paint();return m};
 api.shut=()=>{if(!app)return;api.unsheet&&api.unsheet();api.stop();mock.unmount&&mock.unmount();app.remove();app=null;sheetEl=null;S.joined=false;S.hand=false};
 api.el=()=>app;
 /* redraw what changed elsewhere, without moving the reader */
@@ -361,6 +359,37 @@ A.openMed=(id,at=0)=>{const q=A.Pp(id);if(!q)return;if(q.lock&&!S.member)return 
  if(at)g.scrollLeft=at*g.clientWidth;show(at,true);const y=$('[data-ytp]',sl[at]);if(y&&sl.length===1)yt(y)};
 A.feedClick=(b,d)=>{if(d.med){A.openMed(d.med);return true}if(d.kind){S.fk=d.kind;A.feed();return true}if('more' in d){const p=b.previousElementSibling,o=p.classList.toggle('clp');b.textContent=o?'More':'Less';return true}if('vn' in d||'ytp' in d)return true};
 addEventListener('pointerover',e=>{if(!lib&&e.target.closest&&e.target.closest('[data-med]'))A.warm()},{passive:true});
+})();
+
+/* Joining: a full page in each design's own look, loaded the first time it opens. */
+(()=>{
+const {$,$$,S,D,esc,ic}=A,P={m:['$7','a month','Join for $7 a month','Switch to $7 a month'],y:['$69','a year','Join for $69 a year','Switch to $69 a year'],f:['$0','to join','Join for free','Go back to free']};
+if(!P[S.plan])S.plan='m';window.JOINS={};let el,want='',back,shut=[],got;
+const J=A.J={
+ plans:(o='m y f')=>`<div class="pls" role="radiogroup" aria-label="Plan">${o.split(' ').map(k=>`<button role="radio" data-plan="${k}" aria-checked="${S.plan===k}"><b>${{m:'Monthly',y:'Yearly',f:'Free'}[k]}</b>${k==='y'?'<em>Saves $15</em>':''}<strong>${P[k][0]}</strong></button>`).join('')}</div>`,
+ price:()=>`<span class="jpr"><b data-pr1>${P[S.plan][0]}</b><small data-pr2>${P[S.plan][1]}</small></span>`,
+ cta:()=>`<button class="buy wide jc" data-cta>${P[S.plan][2]}</button>`,
+ note:()=>`<p class="jn1">This is a mock, so nothing gets charged.</p>`,
+ locked:n=>'gbd4e741 g8660233 g49ad314 g5c42c29 ga48df28 g22eb83a gd068d87 ga0762da ga5da510 gc45ef1c g06198cc g5bcfe01 g273e1bb ga05b6ff g20f0238 ge119c41 ge11aab0 g6343089'.split(' ').map(A.Pp).filter(Boolean).slice(0,n),
+ tile:(q,c='')=>`<button class="jt ${c}" data-jp="${q.id}" aria-label="${esc(q.title)}">${A.pic(q.img,q.title)}<i class="lk1">${ic('lock',15,2.3)}</i><span>${esc(q.title)}</span></button>`,
+ count:()=>D.posts.filter(q=>q.lock).length};
+const id=()=>document.body.dataset.design;
+const paint=()=>{const k=S.plan,on=S.member?k===(S.paid||'m'):k==='f'&&S.free;['m','y','f'].forEach(x=>el.classList.toggle('p-'+x,x===k));el.classList.toggle('is-m',!!S.member);
+ $$('[data-plan]',el).forEach(b=>b.setAttribute('aria-checked',b.dataset.plan===k));$$('[data-pr1]',el).forEach(e=>{e.textContent=P[k][0]});$$('[data-pr2]',el).forEach(e=>{e.textContent=P[k][1]});
+ $$('[data-cta]',el).forEach(e=>{e.textContent=on?'You’re in':S.member?P[k][3]:P[k][2]});const m=JOINS[id()];m.paint&&m.paint(el,k)};
+const leave=()=>{if(!el)return;const e=el;el=null;shut.forEach(f=>f());shut=[];e.classList.add('out');$$('[data-was]',A.el()).forEach(x=>{x.removeAttribute('inert');delete x.dataset.was});setTimeout(()=>e.remove(),A.reduce?0:300);back&&back.isConnected&&back.focus({preventScroll:true})};
+const join=()=>{const k=S.plan,was=S.member;if((was&&k===(S.paid||'m'))||(k==='f'&&S.free&&!was))return leave();S.member=k!=='f';S.free=true;S.paid=k;['member','free','paid','plan'].forEach(x=>A.save(x));A.el().classList.toggle('member',S.member);const w=want;leave();
+ A.toast(S.member?(was?'Plan changed':'You’re in the Squad'):was?'You’re on the free plan':'You’re in, for free');A.mock.onMember&&A.mock.onMember();if(w&&S.member)A.openMed(w)};
+const load=()=>got=got||new Promise((r,j)=>{const s=document.createElement('script');s.src=`j/${id()}.js?v=${window.GCV||0}`;s.onload=r;s.onerror=()=>{got=null;j()};document.head.append(s)});
+A.openMember=(pid='')=>{A.close();if(el)return;back=document.activeElement;want=pid;load().then(()=>{if(el)return;const m=JOINS[id()],app=A.el();
+ if(!$('style[data-s="j"]')){const s=document.createElement('style');s.dataset.s='j';s.textContent=m.css;document.head.append(s)}
+ el=document.createElement('div');el.className='jp jp-'+id();el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Membership');el.tabIndex=-1;
+ el.innerHTML=`<div class="jsc" data-scroll>${m.html(A,J)}</div>${m.foot?`<div class="jft">${m.foot(A,J)}</div>`:''}<button class="jx" data-jx aria-label="Close">${ic('x',22,2.3)}</button>`;
+ [...app.children].forEach(x=>{if(!x.inert&&!x.classList.contains('toast')){x.setAttribute('inert','');x.dataset.was=1}});app.append(el);paint();m.mount&&m.mount(el,A,f=>shut.push(f));A.vids();el.focus({preventScroll:true});if(pid&&!m.foot)$$('[data-cta]',el)[0].scrollIntoView({block:'center'});
+ el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();return leave()}const g={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(g&&e.target.dataset.plan){e.preventDefault();const l=[...e.target.parentNode.children],n=l[(l.indexOf(e.target)+g+l.length)%l.length];n.focus();n.click()}});
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('jx' in d)return leave();if(d.plan){S.plan=d.plan;A.save('plan');return paint()}if('cta' in d)return join();
+  if(d.jp){if(S.member){leave();return A.openMed(d.jp)}want=d.jp;if(S.plan==='f'){S.plan='m';paint()}const c=$$('[data-cta]',el).pop();c.scrollIntoView({block:'nearest',behavior:A.reduce?'auto':'smooth'});c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge')}})},()=>A.toast('That didn’t load. Try again.'))};
+A.openMember.warm=load;
 })();
 
 /* Look-only: nothing is sent or kept. The one thing read is the current wording. */
