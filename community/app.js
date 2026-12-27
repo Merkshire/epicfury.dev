@@ -259,7 +259,7 @@ const apply=(e,live)=>{if(seen.has(e.id))return null;seen.add(e.id);if(!e.body&&
  if(e.kind==='reply'){const p=A.find(e.ref);if(!p)return null;if(p.c)p.c.push(o);else(p.r=p.r||[]).push(o);return 'threads'}
  if(e.kind==='comment'){(S.pc[e.ref]=S.pc[e.ref]||[]).push(o);return 'comments'}
  if(e.kind==='chat'){if(!D.chat[e.ref])return null;D.chat[e.ref].push({id:e.id,by:o.by,text:e.body,t:clock(e.at)});if(live&&!e.mine&&e.ref!==S.chan){const c=D.channels.find(c=>c.id===e.ref);c&&c.n++}return 'chat'}
- if(e.kind==='note'){N.notes.push({id:e.id,ref:e.ref,by:e.mine?'You':by(e),mine:!!e.mine,text:e.body,at:e.at,...data});return 'notes'}
+ if(e.kind==='note'){if(!e.mine)return null;N.notes.push({id:e.id,ref:e.ref,by:'You',mine:true,text:e.body,at:e.at,...data});return 'notes'}
  if(e.kind==='copy')return word(e,data);
  if(e.kind==='del'){seen.add(e.ref);N.notes=N.notes.filter(n=>n.id!==e.ref);A.drop(e.ref);return 'del'}
  return null};
@@ -270,7 +270,7 @@ const votes=v=>{const t={};v.forEach(x=>{t[x.kind+':'+x.ref+':'+(x.kind==='poll'
 let cache=get('c',{n:0,ev:[],votes:[]}),seq=0;
 votes(cache.votes);cache.ev.forEach(e=>apply(e));const first=get('w',null);if(first)N.words=first;
 waiting().forEach(e=>{if(e.v===undefined)apply({...e,mine:1})});
-if(document.body.dataset.design){const got=fetch(URL_.replace(/sync$/,'words')).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.words)return;N.words=d.words;waiting().forEach(e=>{if(e.kind==='copy')word(e,e.data||{})});N.keepWords();tell({words:true})}).catch(()=>{});
+{const got=fetch(URL_.replace(/sync$/,'words')).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.words)return;N.words=d.words;waiting().forEach(e=>{if(e.kind==='copy')word(e,e.data||{})});N.keepWords();tell({words:true})}).catch(()=>{});
  A.ready=first?null:Promise.race([got,new Promise(r=>setTimeout(r,500))])}
 
 A.emit=(kind,ref,x={})=>{const e={id:rid(kind==='del'?'x':'u'),kind,ref:ref||'',at:Date.now(),seq:seq++,...x};
@@ -305,8 +305,9 @@ addEventListener('storage',e=>{if(e.key===P+'s'){loadS();A.refresh({votes:true})
 
 /* Changed wording: put in place on every screen, and typed straight onto the page. */
 (()=>{
-const {$}=A,id=document.body.dataset.design;if(!id)return;
-const host=$('#host'),O=new WeakMap(),draft={},LETTER=/[\p{L}$]/u,RP=/^\d+ repl(y|ies)$|, \d+ repl(y|ies)$/;
+const {$}=A,home=!document.body.dataset.design,id=document.body.dataset.design||'home',host=$(home?'#home':'#host'),el=()=>home?host:A.el(),
+toast=t=>{if(!home)return A.toast(t);let e=$('.ht1');if(!e){e=document.createElement('div');e.className='ht1';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;e.classList.add('in');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('in'),2200)},
+O=new WeakMap(),draft={},LETTER=/[\p{L}$]/u,RP=/^\d+ repl(y|ies)$|, \d+ repl(y|ies)$/;
 const NO='script,style,svg,time,ed-t,.av,.vote,.like,.com,.re,.mn,.nn,.toast,.bagn,.qn,.poll em,[data-sc],[data-lk],[data-nc],[data-wn],[data-nr],[data-u],[data-vol],[data-joinlive]';
 const IDS=['prod','add','want','ctx','post','like','thread','vid'],CX='article,.pd,.bi,.th,[data-k]';
 const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of s){const n=c.codePointAt(0);a=Math.imul(a^n,2654435761);b=Math.imul(b^n,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
@@ -317,7 +318,7 @@ const keyOf=(e,o)=>{if(!e||!LETTER.test(o)||RP.test(o)||e.closest(NO))return nul
 const text=n=>{const s=n.data,r=O.get(n),o=r&&r.w===s?r.o:s,t=o.trim();if(!t)return;const k=keyOf(n.parentElement,t);if(!k)return;const v=say(k),w=v===undefined?o:o.replace(t,()=>v);O.set(n,{o,w,k});if(s!==w)n.data=w};
 const hint=i=>{const s=i.placeholder,r=O.get(i),o=r&&r.w===s?r.o:s;if(!o||i.closest('[data-u]'))return;const k='in~'+hash(o),v=say(k),w=v===undefined?o:v;O.set(i,{o,w,k});if(s!==w)i.placeholder=w};
 const each=(r,f)=>{if(r.nodeType===3)return f(r);if(r.nodeType!==1)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())f(n);if(f===text){r.matches('input[placeholder]')&&hint(r);r.querySelectorAll('input[placeholder]').forEach(hint)}};
-const all=()=>A.el()&&each(A.el(),text);
+const all=()=>el()&&each(el(),text);
 new MutationObserver(l=>l.forEach(m=>m.type==='characterData'?text(m.target):m.addedNodes.forEach(n=>n.isConnected&&each(n,text)))).observe(host,{childList:true,subtree:true,characterData:true});
 N.on(k=>{if(k.words&&!cur)all()});
 
@@ -347,18 +348,18 @@ const begin=(n,x,y)=>{box.hidden=true;A.hold=A.hold||{};const input=n.nodeType==
  const tw=twins(r);B('same').hidden=!tw.length;B('same').textContent=`Change all ${tw.length+1}`;B('open').hidden=!cur.go;B('old').hidden=say(r.k)===undefined;place()};
 const end=keep=>{if(!cur)return;const {n,e,r,input,was}=cur,raw=(input?n.value:e.textContent).replace(/\s+/g,' ').trim(),t=r.o.trim();cur=null;tip.hidden=true;
  if(input){n.value=was;n.blur()}else if(e.isConnected){n.data=r.w;e.replaceWith(n)}
- if(keep&&!raw)A.toast('It can’t be empty, so the words went back');
+ if(keep&&!raw)toast('It can’t be empty, so the words went back');
  else if(keep&&raw!==(say(r.k)??t))put(r.k,raw===(saved()[r.k]??t)?undefined:raw);
  all();paint();const h=A.hold;A.hold=null;if(h&&Object.keys(h).length)A.refresh(h)};
-const twins=r=>{const t=r.o.trim(),s=new Set();each(A.el(),n=>{const x=O.get(n);if(x&&x.k!==r.k&&x.o.trim()===t&&keyOf(n.parentElement,t)===x.k){s.add(x.k);seen[x.k]=t}});return [...s]};
+const twins=r=>{const t=r.o.trim(),s=new Set();each(el(),n=>{const x=O.get(n);if(x&&x.k!==r.k&&x.o.trim()===t&&keyOf(n.parentElement,t)===x.k){s.add(x.k);seen[x.k]=t}});return [...s]};
 const same=()=>{const {r,e,input,n}=cur,raw=(input?n.value:e.textContent).replace(/\s+/g,' ').trim(),l=twins(r);end(true);if(!raw)return;l.forEach(k=>{if(raw!==(say(k)??r.o.trim()))put(k,raw===(saved()[k]??r.o.trim())?undefined:raw)});all();paint()};
 const original=()=>{const {r}=cur;end(false);put(r.k,saved()[r.k]===undefined?undefined:r.o.trim());all();paint()};
 const ACT='[data-like],[data-up],[data-down],[data-poll],[data-want],[data-add],[data-less],[data-react],[data-re],[data-checkout],[data-join-squad],[data-del],[data-hand],[data-vol]';
 const mode=v=>{$('#bar').append(bar);on=v;document.body.classList.toggle('wording',v);bar.hidden=!v;box.hidden=true;tip.hidden=true;if(v){undo=[];paint()}};
 const save=()=>{end(true);const w=N.words[id]=N.words[id]||{},ks=Object.keys(draft);if(!ks.length)return;
  ks.forEach(k=>{const v=draft[k],o=orig(k);const back=v===o;A.emit('copy',id,{body:v,data:back?{k,r:1}:{k}});back?delete w[k]:w[k]=v;delete draft[k]});
- N.keepWords();all();mode(false);A.toast('Saving');N.sync().then(()=>A.toast(N.state==='on'?'Saved for everyone':'Saved here. It sends when you’re back online'))};
-const orig=k=>{let o;each(A.el(),n=>{const r=O.get(n);if(r&&r.k===k)o=r.o.trim()});host.querySelectorAll('input').forEach(i=>{const r=O.get(i);if(r&&r.k===k)o=r.o});return o??seen[k]};
+ N.keepWords();all();mode(false);toast('Saving');N.sync().then(()=>toast(N.state==='on'?'Saved for everyone':'Saved here. It sends when you’re back online'))};
+const orig=k=>{let o;each(el(),n=>{const r=O.get(n);if(r&&r.k===k)o=r.o.trim()});host.querySelectorAll('input').forEach(i=>{const r=O.get(i);if(r&&r.k===k)o=r.o});return o??seen[k]};
 const seen={};const rem=n=>{const r=O.get(n);if(r)seen[r.k]=r.o.trim()};
 
 const own=e=>cur&&cur.e.contains(e.target),eat=e=>{e.preventDefault();e.stopPropagation()};
@@ -368,7 +369,7 @@ host.addEventListener('mousedown',e=>{if(!on||pass)return;if(own(e))return e.sto
 ['pointerdown','touchstart','touchmove','touchend'].forEach(n=>host.addEventListener(n,e=>{if(on)e.stopPropagation()},{capture:true,passive:true}));
 host.addEventListener('submit',e=>{if(on)eat(e)},true);
 host.addEventListener('click',e=>{if(!on||pass)return;if(own(e))return eat(e);const n=at(e.clientX,e.clientY);if(n){eat(e);end(true);if(n.isConnected){rem(n);begin(n,e.clientX,e.clientY)}return}
- if(cur){eat(e);return end(true)}if(e.target.closest(ACT+',form button'))eat(e)},true);
+ if(cur){eat(e);return end(true)}if(home||e.target.closest(ACT+',form button'))eat(e)},true);
 host.addEventListener('keydown',e=>{if(!on||!own(e))return;e.stopPropagation();if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();end(true)}else if(e.key==='Escape'){e.preventDefault();end(false)}else if(e.key===' '&&!cur.input){e.preventDefault();document.execCommand('insertText',false,' ')}},true);
 host.addEventListener('keyup',e=>{if(on&&own(e)){e.stopPropagation();if(e.key===' ')e.preventDefault()}},true);
 host.addEventListener('input',e=>{if(on&&own(e)){place();B('save').disabled=false}},true);
@@ -377,14 +378,14 @@ host.addEventListener('focusout',e=>{if(on&&cur&&e.target===cur.e){const c=cur;s
 [bar,tip].forEach(b=>b.addEventListener('pointerdown',e=>e.preventDefault()));tip.addEventListener('mousedown',e=>e.preventDefault());bar.addEventListener('mousedown',e=>e.preventDefault());
 const press=e=>{const b=e.target.closest('[data-e]');if(!b)return;const k=b.dataset.e;
  if(k==='done')end(true);else if(k==='old')original();else if(k==='same')same();
- else if(k==='open'){const g=cur.go,sel=g.dataset;end(true);const t=g.isConnected?g:A.el();pass=true;try{t.click()}finally{pass=false}}
+ else if(k==='open'){const g=cur.go,sel=g.dataset;end(true);const t=g.isConnected?g:el();pass=true;try{t.click()}finally{pass=false}}
  else if(k==='undo'){end(true);const u=undo.pop();if(u){u[1]===undefined?delete draft[u[0]]:draft[u[0]]=u[1];all();paint()}}
  else if(k==='save')save();
  else if(k==='cancel'){end(false);if(num()&&!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to lose them';return}Object.keys(draft).forEach(k=>delete draft[k]);all();mode(false)}};
 bar.addEventListener('click',press);tip.addEventListener('click',press);
 addEventListener('keydown',e=>{if(on&&!cur&&e.key==='Escape'&&!num())mode(false)});
 addEventListener('beforeunload',e=>{if(num())e.preventDefault()});addEventListener('resize',place);
-A.wording=()=>mode(true);A.words=all;
+A.wording=()=>mode(true);A.words=all;if(home)Promise.resolve(A.ready).then(()=>{all();host.classList.add('rdy')});
 })();
 
 /* The page around each design: the bar, the frame on a laptop, and suggesting a change. */
@@ -410,9 +411,8 @@ const label=e=>{const t=e.closest('button,a,input,textarea,h1,h2,h3,article,img,
 const path=e=>{const r=[];while(e&&e.nodeType===1&&!e.classList.contains('app')&&r.length<7){let s=e.tagName.toLowerCase();if(e.classList[0])s+='.'+e.classList[0];const i=e.parentElement?[...e.parentElement.children].indexOf(e):0;r.unshift(s+':'+i);e=e.parentElement}return r.join('>').slice(0,300)};
 
 if(!id){ /* front page */
- const home=$('#home'),n=r=>N.notes.filter(x=>x.ref===r&&open(x)).length;
- const paint=()=>{$$('[data-cn]').forEach(e=>{const c=n(e.dataset.cn);e.textContent=c?c===1?'1 suggestion':c+' suggestions':''});$('#all').innerHTML=list();$('#st').textContent=status()};
- N.on(k=>{if(!k.quiet)paint()});paint();N.sync();return}
+ const b=$('#bar');b.innerHTML=`<button class="ed1" id="edt" hidden>${ic('pen',19)}<span>Edit text</span></button>`;$('#edt').onclick=()=>A.wording();
+ const paint=()=>{$('#edt').hidden=N.state==='local'||N.state==='key'};N.on(paint);paint();N.sync();return}
 
 document.title=me[2]+', GAWNE community';
 $('#bar').innerHTML=`<a class="bk" href="./" aria-label="All designs">${ic('back',22,2.2)}</a><div class="nm1"><b>${me[2]}</b><small id="st"></small></div><div class="vw1" role="group" aria-label="Size"><button data-vw="desk">${ic('desk',19)}Desktop</button><button data-vw="phone">${ic('phone',19)}Phone</button></div><button class="cn1" id="cnt" aria-label="See suggestions"></button><button class="ed1" id="edt" aria-label="Edit text" hidden>${ic('pen',19)}<span>Edit text</span></button><button class="sg1" id="sug">Suggest a change</button><div class="pk1" hidden><b>Tap what you’d change</b><button id="whole">Whole page</button><button id="cxl">Cancel</button></div>`;
@@ -421,7 +421,7 @@ let vw='desk';try{vw=localStorage.getItem('gc1:view')||'desk'}catch(e){}
 const size=()=>{const w=vw==='desk'&&innerWidth>=900,was=document.body.classList.contains('wide');document.body.classList.toggle('wide',w);$$('[data-vw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vw===vw));if(w!==was&&A.el())A.go(A.el().dataset.tab,{force:1})};
 $$('[data-vw]').forEach(b=>b.onclick=()=>{vw=b.dataset.vw;try{localStorage.setItem('gc1:view',vw)}catch(e){}size()});addEventListener('resize',size);size();
 const side=$('#side');
-const paint=()=>{$('#st').textContent=status();$('#edt').hidden=N.state==='local'||N.state==='key';const c=N.notes.filter(x=>x.ref===id).length;$('#cnt').textContent=c;$('#cnt').hidden=!c;$('#nl')&&($('#nl').innerHTML=list());$$('.ls1').forEach(e=>e.innerHTML=list())};
+const paint=()=>{$('#st').textContent=status();$('#edt').hidden=$('#sug').hidden=N.state==='local'||N.state==='key';const c=N.notes.filter(x=>x.ref===id).length;$('#cnt').textContent=c;$('#cnt').hidden=!c;$('#nl')&&($('#nl').innerHTML=list());$$('.ls1').forEach(e=>e.innerHTML=list())};
 side.innerHTML=`<h2>${me[2]}</h2><p>${me[3]}</p><h3>Suggestions</h3><div id="nl"></div>`;
 let on=false,want=null;
 const mode=v=>{on=v;document.body.classList.toggle('picking',v);pk.hidden=!v;box.hidden=true};
