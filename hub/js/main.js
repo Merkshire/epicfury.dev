@@ -1,7 +1,7 @@
-import { T, Stage, U, clamp, lerp, smooth } from './engine.js?v=8faf1fef';
-import { World } from './world.js?v=8faf1fef';
-import { Sound } from './audio.js?v=8faf1fef';
-import { say, onWords, ready, preview } from './copy.js?v=8faf1fef';
+import { T, Stage, U, clamp, lerp, smooth } from './engine.js?v=e7f4ce27';
+import { World } from './world.js?v=e7f4ce27';
+import { Sound } from './audio.js?v=e7f4ce27';
+import { say, onWords, ready, preview } from './copy.js?v=e7f4ce27';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const root = document.documentElement, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -124,7 +124,7 @@ export function frame(dt, ti) {
   sunP.copy(stage.cam.position).addScaledVector(U.uSunD.value, 500).project(stage.cam); const vis = sunP.z < 1 ? 1 - smooth(.9, 1.7, Math.max(Math.abs(sunP.x), Math.abs(sunP.y))) : 0; stage.g.rk.value *= vis; sun2.set(sunP.x * .5 + .5, sunP.y * .5 + .5); stage.render(sun2);
 }
 function loop(n) {
-  requestAnimationFrame(loop); if (document.hidden || S.hold) return; const dt = Math.min(.05, (n - last) / 1000 || .016); const raw = n - last; last = n;
+  requestAnimationFrame(loop); if (document.hidden || S.hold) return; const dt = clamp((n - last) / 1000, 0, .05); const raw = n - last; last = n;
   S.tt = y2t(scrollY); if (reduced) { const to = Math.round(S.tt); const g = stage.g.fade; if (Math.abs(S.t - to) > .01) { g.value = Math.min(1, g.value + dt * 4); if (g.value >= 1) S.t = to; } else g.value = Math.max(0, g.value - dt * 3); } else S.t += (S.tt - S.t) * (1 - Math.exp(-dt * 5.2)); if (Math.abs(S.tt - S.t) < 1e-5) S.t = S.tt;
   frame(dt, U.uTime.value + dt); hud();
   if (S.auto !== false && ++frames > 40) { if (raw > 24) { slow++; fast = 0; } else { fast++; slow = Math.max(0, slow - .25); } if (slow > 26 && scale > .5) { scale *= .86; slow = 0; frames = 0; resize(); } else if (fast > 900 && scale < 1) { scale = Math.min(1, scale * 1.08); fast = 0; frames = 0; resize(); } }
@@ -139,7 +139,7 @@ async function boot() {
   const dress = (t, im) => { t.image = im; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = phone ? 4 : 8; t.needsUpdate = true; return t; };
   const pic = async u => { const im = new Image(); im.src = u; await im.decode(); return im; };
   // only what the first view shows is waited for
-  const [data, dawn, label] = await Promise.all([import('./world-data.js?v=8faf1fef').then(m => { tick(); const s = atob(m.default), a = new Uint8Array(s.length); for (let i = 0; i < a.length; i++) a[i] = s.charCodeAt(i); return { meta: m.meta, leaves: m.leaves, cypress: m.cypress, bin: a }; }), pic(`/hub/lm/dawn-${early}.webp`).then(tick), pic('/hub/img/cover.webp'), Promise.race([document.fonts.load('600 40px Inter').catch(() => 0), nap(3000)]), ready]);
+  const [data, dawn, label] = await Promise.all([import('./world-data.js?v=e7f4ce27').then(m => { tick(); const s = atob(m.default), a = new Uint8Array(s.length); for (let i = 0; i < a.length; i++) a[i] = s.charCodeAt(i); return { meta: m.meta, leaves: m.leaves, cypress: m.cypress, bin: a }; }), pic(`/hub/lm/dawn-${early}.webp`).then(tick), pic('/hub/img/cover.webp'), Promise.race([document.fonts.load('600 40px Inter').catch(() => 0), nap(3000)]), ready]);
   const d0 = dress(new T.Texture(), dawn), lm = {}; for (const k of ORD) lm[k] = d0; const cover = dress(new T.Texture(), label), clips = [1, 2, 3, 4, 5, 6, 7, 8].map(() => new T.Texture());
   await breathe(); world = await new World(stage, data, { lm, cover, clips }, phone).build(breathe); tick(); S.world = world; S.stage = stage; S.U = U; plan(); showFan(0, 0); resize(); addEventListener('resize', resize);
   S.t = S.tt = y2t(scrollY); r.initTexture(d0); await breathe(); await r.compileAsync(stage.scene, stage.cam); tick(); frame(.001, 20); root.classList.add('ready'); S.ready = true; last = performance.now(); requestAnimationFrame(loop);

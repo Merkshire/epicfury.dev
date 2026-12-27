@@ -1,7 +1,7 @@
 // The first view. The page is a still of the lagoon, its words and its buttons, all working;
 // the 3D is fetched behind it and takes the still's place when it is ready.
-import { ready } from './copy.js?v=8faf1fef';
-import { links } from './download.js?v=8faf1fef';
+import { ready } from './copy.js?v=e7f4ce27';
+import { links } from './download.js?v=e7f4ce27';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 
 $$('[data-open]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); $('#' + b.dataset.open).showModal(); }));
@@ -19,9 +19,9 @@ const phone = Math.min(innerWidth, innerHeight) < 620 || matchMedia('(pointer: c
 const early = window.LM || (phone ? 1024 : 2048); window.hubFirst = { phone, early };
 function lagoon() {
   const link = o => document.head.append(Object.assign(document.createElement('link'), o));
-  for (const u of [new URL('./main.js?v=8faf1fef', import.meta.url).href, new URL('./engine.js?v=8faf1fef', import.meta.url).href, new URL('./world.js?v=8faf1fef', import.meta.url).href, new URL('./audio.js?v=8faf1fef', import.meta.url).href, new URL('./world-data.js?v=8faf1fef', import.meta.url).href, new URL('./three.module.min.js', import.meta.url).href, new URL('./three.core.min.js', import.meta.url).href]) link({ rel: 'modulepreload', href: u });
+  for (const u of [new URL('./main.js?v=e7f4ce27', import.meta.url).href, new URL('./engine.js?v=e7f4ce27', import.meta.url).href, new URL('./world.js?v=e7f4ce27', import.meta.url).href, new URL('./audio.js?v=e7f4ce27', import.meta.url).href, new URL('./world-data.js?v=e7f4ce27', import.meta.url).href, new URL('./three.module.min.js', import.meta.url).href, new URL('./three.core.min.js', import.meta.url).href]) link({ rel: 'modulepreload', href: u });
   for (const u of [`/hub/lm/dawn-${early}.webp`, '/hub/img/cover.webp']) link({ rel: 'preload', as: 'image', href: u });
-  import('./main.js?v=8faf1fef').catch(e => { console.error(e); root.classList.add('flat', 'ready'); });
+  import('./main.js?v=e7f4ce27').catch(e => { console.error(e); root.classList.add('flat', 'ready'); });
 }
 const still = $('#still'), drawn = still.complete ? Promise.resolve() : new Promise(r => { still.onload = still.onerror = r; });
 Promise.race([drawn, new Promise(r => setTimeout(r, 2500))]).then(() => requestAnimationFrame(() => setTimeout(lagoon)));
