@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-songs="off">
+<head>
+<meta charset="utf-8">
+<title>GAWNE</title>
+<meta name="description" content="Fly through the world of GAWNE: OK OK, Iceman, King Kong, TV Off, Supernova, signed CDs and the live show.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://epicfury.dev/gawne/">
+<link rel="icon" href="m/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="GAWNE">
+<meta property="og:description" content="Scroll to step inside the G.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://epicfury.dev/gawne/">
+<meta property="og:image" content="https://epicfury.dev/gawne/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b14">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="3D scene. Press Enter to interact with the current world."></canvas>
+<video id="wall" src="v/wall.mp4" poster="v/wall.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+
+<header>
+  <a class="logo" href="#home" data-go="0" aria-label="GAWNE, back to the start"><svg viewBox="0 0 1125 420" aria-hidden="true"><use href="m/sig.svg#s"/></svg></a>
+  <nav id="menu" aria-label="Main">
+      <a href="#music" data-go="5">Music</a><a href="#store" data-go="6">Store</a><a href="#contact" data-go="7">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="sr">GAWNE</h1>
+  <section class="panel" id="home"><p>Scroll to step inside the G.</p><p class="tip">Tap anywhere for lightning.</p></section>
+  <section class="panel" id="ok-ok"><h2>OK OK</h2><p class="tip">Tap to set off every flash.</p><a class="btn" href="https://ffm.to/ok-ok-gawne.OWE">Listen to OK OK</a></section>
+  <section class="panel" id="iceman"><h2>Iceman</h2><p class="tip">Tap between the posts to kick. <output id="score"></output></p><a class="btn" href="https://lukegawne.com/blogs/latest-releases/iceman">Listen to Iceman</a></section>
+  <section class="panel" id="king-kong"><h2>King Kong</h2><p class="tip">Tap to make him roar.</p><a class="btn" href="https://lukegawne.com/blogs/latest-releases/king-kong">Listen to King Kong</a></section>
+  <section class="panel" id="tv-off"><h2>TV Off</h2><p class="tip">Tap the TVs to switch them off. <output id="tvs"></output></p><a class="btn" href="https://lukegawne.com/blogs/latest-releases/tv-off-remix">Listen to TV Off</a></section>
+  <section class="panel" id="music"><h2>Music</h2><p class="tip">Drag to spin. Tap a cover to open it.</p><div id="pick" hidden><b></b><a class="btn" href="https://lukegawne.com/blogs/latest-releases">Listen</a></div><a class="more" href="https://lukegawne.com/blogs/latest-releases">All releases</a></section>
+  <section class="panel" id="store"><h2>Store</h2><p class="tip">Tap a CD to spin it.</p>
+    <ul class="shop">
+      <li><a href="https://lukegawne.com/products/seven-cd-autographed"><b>Seven</b><span>Signed CD, $15</span></a></li>
+      <li><a href="https://lukegawne.com/products/individual-gawne-legacy-cds-autographed"><b>Legacy</b><span>Signed CD, $15</span></a></li>
+      <li><a href="https://lukegawne.com/products/rainy-days-cd"><b>Rainy Days</b><span>Signed CD, $15</span></a></li>
+    </ul><a class="more" href="https://lukegawne.com/collections/all">Whole store</a></section>
+  <section class="panel" id="contact"><h2 class="sr">Contact</h2><p class="tip">Tap to send a wave through the crowd.</p><a class="btn" href="https://gawnemusic.myshopify.com/pages/contact">Contact GAWNE</a>
+    <nav class="social" aria-label="Social"><a href="https://www.instagram.com/lukegawne">Instagram</a><a href="https://www.tiktok.com/@gawne">TikTok</a><a href="https://www.youtube.com/@GawneMusic">YouTube</a><a href="https://open.spotify.com/artist/7matqk3epcmZaikm34GB3T">Spotify</a><a href="https://www.facebook.com/LukeGawneMusic">Facebook</a><a href="https://x.com/LukeGawne">X</a></nav>
+    <small>Main site: <a href="https://lukegawne.com">lukegawne.com</a></small></section>
+</main>
+
+<nav class="dots" aria-label="Worlds">
+  <a href="#home" data-go="0"><span>Home</span></a><a href="#ok-ok" data-go="1"><span>OK OK</span></a><a href="#iceman" data-go="2"><span>Iceman</span></a><a href="#king-kong" data-go="3"><span>King Kong</span></a><a href="#tv-off" data-go="4"><span>TV Off</span></a><a href="#music" data-go="5"><span>Music</span></a><a href="#store" data-go="6"><span>Store</span></a><a href="#contact" data-go="7"><span>Live</span></a>
+</nav>
+<button id="sound" aria-pressed="false"><i aria-hidden="true"></i><span>Sound off</span></button>
+<div id="load" role="status"><div class="sig"><svg viewBox="0 0 1125 420" aria-hidden="true"><use href="m/sig.svg#s"/></svg><svg class="ink" viewBox="0 0 1125 420" aria-hidden="true"><use href="m/sig.svg#s"/></svg></div><p>Loading</p></div>
+<div id="track"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
