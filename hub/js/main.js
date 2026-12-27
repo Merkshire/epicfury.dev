@@ -1,12 +1,11 @@
-import { T, Stage, U, clamp, lerp, smooth } from './engine.js';
-import { World } from './world.js';
-import { Sound } from './audio.js';
-import { say, onWords, ready, preview } from './copy.js';
-import { links } from './download.js';
+import { T, Stage, U, clamp, lerp, smooth } from './engine.js?v=8faf1fef';
+import { World } from './world.js?v=8faf1fef';
+import { Sound } from './audio.js?v=8faf1fef';
+import { say, onWords, ready, preview } from './copy.js?v=8faf1fef';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const root = document.documentElement, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phone = Math.min(innerWidth, innerHeight) < 620 || matchMedia('(pointer: coarse)').matches && innerWidth < 1100;
+const { phone, early } = window.hubFirst;
 const snd = new Sound(); const N = 7; const V = (...a) => new T.Vector3(...a);
 
 // ------------------------------------------------------------------ times of day (the same numbers the light was painted with)
@@ -35,7 +34,7 @@ const PK = { 0: [1, 3.4, 118, -1.6, 13, 0, 46], .34: [-7, 9, 62, -12, 20, 0, 48]
 const SX = [.185, .19, .16, .17, .18, .17, 0], SY = [.20, .20, .19, .19, .20, .20, .02];
 
 // ------------------------------------------------------------------ page state
-const S = { t: 0, tt: 0, px: 0, py: 0, mx: 0, my: 0, col: -1, drag: false, guide: V(-8, 9, 30), guideS: .9, intro: 0, seen: new Set([0]) };
+const S = { t: 0, tt: 0, px: 0, py: 0, mx: 0, my: 0, col: -1, drag: false, guide: V(-8, 9, 30), guideS: .9, intro: 1, seen: new Set([0]) };
 window.hub = S; const LEG = [2.7, 3.0, 3.0, 2.8, 2.7, 2.5]; const CUM = LEG.reduce((a, l) => (a.push(a[a.length - 1] + l), a), [0]);
 const track = $('#track'); let vh = innerHeight; const ez = u => { const s = smooth(.15, .85, u); return s * .965 + u * .035; };
 const t2y = i => CUM[i] * vh, y2t = y => { let u = y / vh; for (let i = 0; i < LEG.length; i++) if (u < CUM[i + 1]) return i + ez(clamp((u - CUM[i]) / LEG[i])); return 6; };
@@ -60,8 +59,6 @@ $('#nextf').onclick = () => showFan(fan + 1);
 function showDay(i, play) { S.col = i; if (!world) return; const o = $('#dayread'); if (i < 0) { o.innerHTML = '<b>Four weeks</b><span>10 Aug to 6 Sep</span>'; return; } const d = world.days[i]; o.innerHTML = `<b>${d.name}</b><span>${d.date}${d.fri ? ', the peak' : d.sun ? ', 23% down' : ''}</span>`; if (play) snd.note(Math.round((d.v - .7) * 22), .1); }
 $$('[data-go]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); go(+b.dataset.go); }));
 const sb = $('#sound'); function sound(on = !snd.on) { on ? snd.start() : snd.stop(); snd.on = on; sb.setAttribute('aria-pressed', on); sb.classList.toggle('on', on); sb.setAttribute('aria-label', on ? 'Turn Sound Off' : 'Turn Sound On'); const h = $('#playsound'); h.dataset.busy = on ? 1 : ''; h.textContent = on ? 'Sound Is On' : say('hero.sound'); if (on) S.seen.forEach(i => i < 6 && snd.layer(i)); } sb.onclick = () => sound(); $('#playsound').onclick = () => sound();
-$$('[data-open]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); const d = $('#' + b.dataset.open); d.showModal(); })); $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));
-$$('#dl [role=tab]').forEach((b, i, a) => { b.onclick = () => { a.forEach((x, k) => { x.setAttribute('aria-selected', x === b); x.tabIndex = x === b ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = x !== b; }); }; b.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = a[(i + 1) % 2]; n.click(); n.focus(); } }; });
 const panels = $$('.panel'), navs = $$('#nav [data-go]'), bits = $$('#hudmark path'); plan(); showFan(0, 0); onWords(() => { plan(); showFan(fan, 0); });
 let lastSec = -1; function hud() { const i = Math.round(S.t); panels.forEach((p, k) => { const d = Math.abs(S.t - k), o = 1 - smooth(.10, k === 6 ? .2 : .26, d); p.style.opacity = o; p.style.visibility = o < .01 ? 'hidden' : 'visible'; p.style.setProperty('--sh', ((S.t - k) * -90).toFixed(1) + 'px'); p.inert = o < .5; }); if (i !== lastSec) { lastSec = i; navs.forEach(n => n.setAttribute('aria-current', +n.dataset.go === i ? 'true' : 'false')); root.dataset.sec = i; } const dark = S.t > 3.62; if (dark !== S.dark) { S.dark = dark; root.classList.toggle('dark', dark); }
   if (Math.abs(S.t - 2) < .06 && !S.rolled && world) { S.rolled = 1; setTimeout(() => { if (world.rollTo < .5) rollB.click(); }, 900); }
@@ -134,17 +131,34 @@ function loop(n) {
 }
 S.jump = (t, ti) => { S.t = S.tt = t; S.intro = 1; if (ti !== undefined) U.uTime.value = ti; for (let i = 0; i < 40; i++) { camera(t, .05); guide(t); world.update(U.uTime.value += .05, .05, S, stage.cam); } frame(.016, U.uTime.value); hud(); };
 
+const nap = ms => new Promise(r => setTimeout(r, ms));
+const breathe = () => window.scheduler?.yield ? scheduler.yield() : nap(0);
 async function boot() {
-  const bar = $('#load i'); let got = 0; const tick = () => { got++; bar.style.transform = `scaleX(${got / 17})`; };
-  const j = u => fetch(u).then(r => { if (!r.ok) throw Error(u); return r; }); const cv = $('#gl');
-  stage = new Stage(cv, { phone }); const r = stage.r; const big = !phone && r.capabilities.maxTextureSize >= 8192 && !/[?&]lo/.test(location.search); const size = window.LM || (big ? 4096 : 2048);
-  const tex = (u, srgb) => new Promise((ok, no) => new T.ImageLoader().load(u, im => { const t = new T.Texture(im); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = phone ? 4 : 8; t.needsUpdate = true; tick(); ok(t); }, undefined, no));
-  const [meta, bin, leaves, cypress, cover, ...rest] = await Promise.all([j('/hub/lm/world.json').then(r => r.json()).finally(tick), import('./world-data.js').then(m => { const s = atob(m.default), a = new Uint8Array(s.length); for (let i = 0; i < a.length; i++) a[i] = s.charCodeAt(i); return a.buffer; }).finally(tick), j('/hub/lm/leaves.json').then(r => r.json()).finally(tick), j('/hub/lm/cypress.json').then(r => r.json()), tex('/hub/img/cover.webp'), ...ORD.map(k => tex(`/hub/lm/${k}-${size}.webp`)), ...[1, 2, 3, 4, 5, 6, 7, 8].map(i => tex(`/hub/img/c${i}.webp`)), document.fonts.load('600 40px Inter').catch(() => 0), ready]);
-  const lm = {}; ORD.forEach((k, i) => lm[k] = rest[i]); world = new World(stage, { meta, bin, leaves, cypress }, { lm, cover, clips: rest.slice(4, 12) }, phone); S.world = world; S.stage = stage; S.U = U; plan(); showFan(0, 0); resize(); addEventListener('resize', resize);
-  S.t = S.tt = y2t(scrollY); if (S.t > .3 || reduced) S.intro = 1; for (const x of [...Object.values(lm)]) r.initTexture(x); await r.compileAsync(stage.scene, stage.cam); frame(.001, 20); root.classList.add('ready'); S.ready = true; last = performance.now(); requestAnimationFrame(loop);
+  const bar = $('#load i'); let got = 0; const tick = v => { got++; bar.style.transform = `scaleX(${got / 4})`; return v; };
+  stage = new Stage($('#gl'), { phone }); const r = stage.r;
+  const dress = (t, im) => { t.image = im; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = phone ? 4 : 8; t.needsUpdate = true; return t; };
+  const pic = async u => { const im = new Image(); im.src = u; await im.decode(); return im; };
+  // only what the first view shows is waited for
+  const [data, dawn, label] = await Promise.all([import('./world-data.js?v=8faf1fef').then(m => { tick(); const s = atob(m.default), a = new Uint8Array(s.length); for (let i = 0; i < a.length; i++) a[i] = s.charCodeAt(i); return { meta: m.meta, leaves: m.leaves, cypress: m.cypress, bin: a }; }), pic(`/hub/lm/dawn-${early}.webp`).then(tick), pic('/hub/img/cover.webp'), Promise.race([document.fonts.load('600 40px Inter').catch(() => 0), nap(3000)]), ready]);
+  const d0 = dress(new T.Texture(), dawn), lm = {}; for (const k of ORD) lm[k] = d0; const cover = dress(new T.Texture(), label), clips = [1, 2, 3, 4, 5, 6, 7, 8].map(() => new T.Texture());
+  await breathe(); world = await new World(stage, data, { lm, cover, clips }, phone).build(breathe); tick(); S.world = world; S.stage = stage; S.U = U; plan(); showFan(0, 0); resize(); addEventListener('resize', resize);
+  S.t = S.tt = y2t(scrollY); r.initTexture(d0); await breathe(); await r.compileAsync(stage.scene, stage.cam); tick(); frame(.001, 20); root.classList.add('ready'); S.ready = true; last = performance.now(); requestAnimationFrame(loop);
+  dispatchEvent(new Event('hub-ready')); rest({ r, dress, pic, clips });
+}
+// the other times of day and the clips, in the order a visitor meets them; then the light again, sharper
+async function rest({ r, dress, pic, clips }) {
+  const big = !phone && r.capabilities.maxTextureSize >= 8192 && !/[?&]lo/.test(location.search), full = window.LM || (big ? 4096 : 2048), soft = Math.min(1024, full);
+  const calm = async () => { for (let i = 0; i < 40 && Math.abs(S.tt - S.t) > .002; i++) await nap(80); await new Promise(q => (window.requestIdleCallback || (f => setTimeout(f, 40)))(q, { timeout: 400 })); };
+  const light = async (k, size, wait) => { const im = await pic(`/hub/lm/${k}-${size}.webp`); if (wait) await calm(); const t = dress(new T.Texture(), im), old = world.lm[k]; r.initTexture(t); world.lm[k] = t; if (!Object.values(world.lm).includes(old)) old.dispose(); };
+  const tryTo = f => f().catch(e => console.warn('later', e));
+  await tryTo(() => light('day', soft));
+  await Promise.all([tryTo(() => light('gold', soft)), ...clips.map((t, i) => tryTo(async () => dress(t, await pic(`/hub/img/c${i + 1}.webp`))))]);
+  await tryTo(() => light('night', soft)); S.all = true;
+  if (!navigator.connection?.saveData) for (const k of ORD) if (full > soft && !(k === 'dawn' && early >= full)) await tryTo(() => light(k, full, true));
+  S.sharp = true;
 }
 history.scrollRestoration = 'manual'; layout(); hud();
 // the Hub's editor asks to see where a line shows
 const ROOM = { menu: 0, hero: 0, plan: 1, make: 2, post: 3, fans: 4, learn: 5, end: 6 };
 function show(id) { const g = id.split('.')[0]; if (g === 'download') { if (!$('#dl').open) $('#dl').showModal(); $(id.startsWith('download.code') ? '#tb' : '#ta').click(); return; } $$('dialog[open]').forEach(d => d.close()); if (!(g in ROOM)) return; if (root.classList.contains('flat')) $$('.panel')[ROOM[g]].scrollIntoView(); else go(ROOM[g]); if (/^fans\.comment[123]$/.test(id)) showFan(+id.at(-1) - 1, 0); }
-boot().catch(async e => { console.error(e); await ready; root.classList.add('flat', 'ready'); }).then(() => { links(); preview(show); });
+boot().catch(async e => { console.error(e); await ready; root.classList.add('flat', 'ready'); }); ready.then(() => preview(show));

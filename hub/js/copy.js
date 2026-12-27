@@ -13,7 +13,7 @@ export function take(c) {
   subs.forEach(f => f()); return true;
 }
 export const ready = Promise.race([
-  fetch('/content.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(take).catch(() => false),
+  (window.hubWords || Promise.reject()).then(take).catch(() => false),
   new Promise(r => setTimeout(r, 4000)),
 ]);
 

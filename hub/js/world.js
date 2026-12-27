@@ -1,5 +1,5 @@
 // Everything that stands in the lagoon.
-import { T, U, COMMON, mat, clamp, lerp, smooth, rng } from './engine.js';
+import { T, U, COMMON, mat, clamp, lerp, smooth, rng } from './engine.js?v=8faf1fef';
 
 const V = (...a) => new T.Vector3(...a);
 const m4 = new T.Matrix4(), qt = new T.Quaternion(), eu = new T.Euler(), p3 = V(), s3 = V();
@@ -64,11 +64,23 @@ export class World {
   constructor(stage, data, tex, phone) {
     this.st = stage; this.sc = stage.scene; this.phone = phone; this.r = rng(77);
     this.lampU = { uLamp: { value: V() } }; this.pick = [];
-    this.stone(data, tex.lm); this.hills(); this.tree(data.leaves); this.cypress(data.cypress); this.petals(); this.lilies(); this.record(tex.cover); this.stepText(); this.helix(tex.clips); this.post(tex.clips); this.birds(); this.lanterns(); this.columns(); this.glows(); this.signs();
+    this.data = data; this.tex = tex;
+  }
+  // built in slices, so a tap on the page never waits for the whole lagoon
+  async build(breathe) {
+    const d = this.data, x = this.tex;
+    for (const f of [() => this.unpack(d), () => this.stone(d, x.lm), () => this.hills(), () => this.tree(d.leaves), () => this.cypress(d.cypress), () => { this.petals(); this.lilies(); }, () => { this.record(x.cover); this.stepText(); }, () => { this.helix(x.clips); this.post(x.clips); }, () => { this.birds(); this.lanterns(); }, () => { this.columns(); this.glows(); this.signs(); }]) { f(); await breathe(); }
+    return this;
+  }
+  // world-data.js: each column of numbers on its own, as steps from the one before, low bytes then high bytes
+  unpack(d) {
+    const { n, m } = d.meta, b = d.bin; let o = 0; const P = new Uint16Array(n * 4), N = new Int16Array(n * 4), W = new Uint16Array(n * 2), C = new Uint8Array(n * 4), I = new Uint32Array(m);
+    const col = (out, w, q, by, mul = 1) => { let v = 0; for (let i = 0; i < n; i++) { const z = by > 1 ? b[o + i] | b[o + n + i] << 8 : b[o + i]; v += (z >>> 1) ^ -(z & 1); out[i * w + q] = v * mul; } o += n * by; };
+    for (let q = 0; q < 4; q++) col(P, 4, q, 2); for (let q = 0; q < 4; q++) col(N, 4, q, 2, 64); for (let q = 0; q < 2; q++) col(W, 2, q, 2); for (let q = 0; q < 4; q++) col(C, 4, q, 1);
+    let top = -1; for (let i = 0; i < m; i++) { const v = top + 1 - (b[o + i] | b[o + m + i] << 8 | b[o + 2 * m + i] << 16); I[i] = v; if (v > top) top = v; } this.raw = { P, N, W, C, I };
   }
   stone(d, lm) {
-    const { n, m, lo, hi, parts } = d.meta, b = d.bin; let o = 0;
-    const p16 = new Uint16Array(b, o, n * 4); o += n * 8; const n16 = new Int16Array(b, o, n * 4); o += n * 8; const u16 = new Uint16Array(b, o, n * 2); o += n * 4; const c8 = new Uint8Array(b, o, n * 4); o += n * 4; const ix = new Uint32Array(b, o, m);
+    const { n, lo, hi, parts } = d.meta, { P: p16, N: n16, W: u16, C: c8, I: ix } = this.raw;
     const P = new Float32Array(n * 3), pt = new Float32Array(n); for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) P[i * 3 + k] = lo[k] + p16[i * 4 + k] / 65535 * (hi[k] - lo[k]); pt[i] = p16[i * 4 + 3]; }
     const A = { position: new T.BufferAttribute(P, 3), normal: new T.BufferAttribute(n16, 4, true), uv: new T.BufferAttribute(u16, 2, true), color: new T.BufferAttribute(c8, 4, true), part: new T.BufferAttribute(pt, 1) };
     this.lm = lm; this.stU = { tA: { value: lm.dawn }, tB: { value: lm.day }, mA: { value: 1 }, mB: { value: 1 }, mF: { value: 0 }, uCau: { value: .3 } };
