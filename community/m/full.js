@@ -14,7 +14,7 @@ html:A=>{const D=A.D;return `
 <section class="pg" data-view="feed" data-scroll><div class="fd" data-feed></div></section>
 <section class="pg" data-view="talk" data-scroll data-threads></section>
 <section class="pg lv" data-view="live">${A.vid('luke-stream','w-luke-stream')}<div class="sh"></div><div class="lh"><span class="dot"><i></i>Live</span><button data-vol aria-pressed="false">${A.ic('mute',21)}<span>Volume off</span></button></div><div class="lb"><div class="lms" data-scroll><div data-msgs></div></div><div class="lr">${A.composer('Say something')}<button data-react="🔥" aria-label="Fire">🔥</button><button data-react="🐐" aria-label="Goat">🐐</button></div></div></section>
-<section class="pg st2" data-view="shop" data-scroll>${D.prods.map((p,i)=>`<article class="sn pr2 ${p.kind}"><button class="pim" data-prod="${p.id}" aria-label="${p.name}">${A.im(p.img,p.name)}</button><div class="sh"></div><div class="cap"><p class="pp2">${p.kind==='cd'?'$15':'Concept'}</p><h2>${p.name}</h2><p>${p.text}</p>${A.buy(p)}</div></article>`).join('')}</section>
+<section class="pg st2" data-view="shop" data-scroll>${D.prods.map((p,i)=>`<article class="sn pr2 ${p.kind}"><button class="pim" data-prod="${p.id}" aria-label="${p.name}">${A.im(p.img,p.name)}</button><div class="sh"></div><div class="cap"><p class="pp2">${A.price(p)}</p><h2>${p.name}</h2><p>${p.text}</p>${A.buy(p)}</div></article>`).join('')}</section>
 </div>
 <div class="stp"><button data-step="-1" aria-label="Previous">${A.ic('next',24,2.4)}</button><button data-step="1" aria-label="Next">${A.ic('next',24,2.4)}</button></div>
 <div class="cue" aria-hidden="true">${A.ic('next',26,2.4)}</div>`},
