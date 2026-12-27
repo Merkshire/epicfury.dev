@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "menu",
+      "name": "Menu",
+      "fields": [
+        {
+          "id": "menu.plan",
+          "name": "First room",
+          "max": 12,
+          "text": "Plan"
+        },
+        {
+          "id": "menu.make",
+          "name": "Second room",
+          "max": 12,
+          "text": "Make"
+        },
+        {
+          "id": "menu.post",
+          "name": "Third room",
+          "max": 12,
+          "text": "Post"
+        },
+        {
+          "id": "menu.fans",
+          "name": "Fourth room",
+          "max": 12,
+          "text": "Fans"
+        },
+        {
+          "id": "menu.learn",
+          "name": "Fifth room",
+          "max": 12,
+          "text": "Learn"
+        },
+        {
+          "id": "menu.get",
+          "name": "Download button",
+          "max": 18,
+          "text": "Get the Hub"
+        }
+      ]
+    },
+    {
+      "id": "hero",
+      "name": "Opening",
+      "fields": [
+        {
+          "id": "hero.title",
+          "name": "Headline",
+          "max": 60,
+          "text": "Run the whole label from one app."
+        },
+        {
+          "id": "hero.text",
+          "name": "Line under it",
+          "max": 150,
+          "text": "Releases planned, clips posted, fans answered, numbers explained. On your Mac and your phone."
+        },
+        {
+          "id": "hero.sound",
+          "name": "Sound button",
+          "max": 22,
+          "text": "Play With Sound"
+        },
+        {
+          "id": "hero.hint",
+          "name": "Scroll hint",
+          "max": 40,
+          "text": "Scroll to step inside"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "Plan",
+      "fields": [
+        {
+          "id": "plan.title",
+          "name": "Headline",
+          "max": 60,
+          "text": "Set the date. The plan builds itself."
+        },
+        {
+          "id": "plan.text",
+          "name": "Line under it",
+          "max": 130,
+          "text": "Pick a release day. Every step gets the day it is due."
+        },
+        {
+          "id": "plan.step1",
+          "name": "Step 1",
+          "max": 28,
+          "text": "Song mixed and mastered"
+        },
+        {
+          "id": "plan.step2",
+          "name": "Step 2",
+          "max": 28,
+          "text": "Artwork final"
+        },
+        {
+          "id": "plan.step3",
+          "name": "Step 3",
+          "max": 28,
+          "text": "Upload to the distributor"
+        },
+        {
+          "id": "plan.step4",
+          "name": "Step 4",
+          "max": 28,
+          "text": "Pitch to Spotify editorial"
+        },
+        {
+          "id": "plan.step5",
+          "name": "Step 5",
+          "max": 28,
+          "text": "Teaser shoot"
+        },
+        {
+          "id": "plan.step6",
+          "name": "Step 6",
+          "max": 28,
+          "text": "Pre-save link live"
+        },
+        {
+          "id": "plan.step7",
+          "name": "Step 7",
+          "max": 28,
+          "text": "Teaser posts"
+        },
+        {
+          "id": "plan.step8",
+          "name": "Step 8",
+          "max": 28,
+          "text": "Pre-save push"
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "name": "Make",
+      "fields": [
+        {
+          "id": "make.title",
+          "name": "Headline",
+          "max": 60,
+          "text": "One shoot. Dozens of clips."
+        },
+        {
+          "id": "make.text",
+          "name": "Line under it",
+          "max": 130,
+          "text": "Cut to the beat, with the lyrics timed in. Spin the clips and tap one to look closer."
+        },
+        {
+          "id": "make.button",
+          "name": "Button",
+          "max": 18,
+          "text": "Roll Camera"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "name": "Post",
+      "fields": [
+        {
+          "id": "post.title",
+          "name": "Headline",
+          "max": 60,
+          "text": "Every account, at once."
+        },
+        {
+          "id": "post.text",
+          "name": "Line under it",
+          "max": 130,
+          "text": "Each arch is an account. Send a clip through one, or through all four."
+        },
+        {
+          "id": "post.button",
+          "name": "Button",
+          "max": 22,
+          "text": "Post to All Four"
+        },
+        {
+          "id": "post.note",
+          "name": "Small note",
+          "max": 60,
+          "text": "Nothing posts unless a person chooses it."
+        }
+      ]
+    },
+    {
+      "id": "fans",
+      "name": "Fans",
+      "fields": [
+        {
+          "id": "fans.title",
+          "name": "Headline",
+          "max": 60,
+          "text": "Every fan, one inbox."
+        },
+        {
+          "id": "fans.text",
+          "name": "Line under it",
+          "max": 130,
+          "text": "Comments from every account in one place. Answer one and watch it rise."
+        },
+        {
+          "id": "fans.comment1",
+          "name": "First comment",
+          "max": 70,
+          "text": "I can't relate but fr got goosebumps 🔥"
+        },
+        {
+          "id": "fans.comment2",
+          "name": "Second comment",
+          "max": 70,
+          "text": "This is a great way to pay homage to Em. Good job."
+        },
+        {
+          "id": "fans.comment3",
+          "name": "Third comment",
+          "max": 70,
+          "text": "He is sooo good!!!Song is fire!!! 🔥💯💯💯🔥"
+        },
+        {
+          "id": "fans.reply",
+          "name": "Your reply",
+          "max": 70,
+          "text": "Thank you 🙏 TV OFF is out now"
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "name": "Learn",
+      "fields": [
+        {
+          "id": "learn.title",
+          "name": "Headline",
+          "max": 60,
+          "text": "Numbers that tell you what to do next."
+        },
+        {
+          "id": "learn.text",
+          "name": "Line under it",
+          "max": 130,
+          "text": "Four weeks of streams, a column of light for each day. Run your finger across them."
+        },
+        {
+          "id": "learn.next",
+          "name": "Next step",
+          "max": 90,
+          "text": "Streams drop 23% on Sundays and peak on Fridays. Post midweek."
+        },
+        {
+          "id": "learn.note",
+          "name": "Small note",
+          "max": 60,
+          "text": "Column heights are an example."
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "name": "Ending",
+      "fields": [
+        {
+          "id": "end.title",
+          "name": "Headline",
+          "max": 60,
+          "text": "Spend your time on the music."
+        },
+        {
+          "id": "end.again",
+          "name": "Button back to the start",
+          "max": 22,
+          "text": "Back to Morning"
+        },
+        {
+          "id": "end.needs",
+          "name": "What it runs on",
+          "max": 80,
+          "text": "Mac with Apple silicon, macOS 15 or later, and iPhone"
+        }
+      ]
+    },
+    {
+      "id": "download",
+      "name": "Download box",
+      "fields": [
+        {
+          "id": "download.title",
+          "name": "Heading",
+          "max": 30,
+          "text": "Get the Hub"
+        },
+        {
+          "id": "download.account",
+          "name": "First tab",
+          "max": 22,
+          "text": "I Have an Account"
+        },
+        {
+          "id": "download.accountText",
+          "name": "Words under the first tab",
+          "max": 140,
+          "text": "Download the app, open it and sign in. Your artists, releases and clips are waiting."
+        },
+        {
+          "id": "download.code",
+          "name": "Second tab",
+          "max": 22,
+          "text": "I Have a Setup Code"
+        },
+        {
+          "id": "download.codeText",
+          "name": "Words under the second tab",
+          "max": 140,
+          "text": "Download the app, open it and enter the setup code your team sent you."
+        },
+        {
+          "id": "download.button",
+          "name": "Button",
+          "max": 24,
+          "text": "Download for Mac"
+        },
+        {
+          "id": "download.needs",
+          "name": "What it runs on",
+          "max": 80,
+          "text": "Mac with Apple silicon, macOS 15 or later. Also on iPhone."
+        },
+        {
+          "id": "download.phone",
+          "name": "What people on a phone see",
+          "max": 110,
+          "text": "The app downloads to a Mac. Send yourself this page, then open it there."
+        }
+      ]
+    }
+  ]
+}

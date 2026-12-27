@@ -1,229 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>Merkshire Hub</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Epic Fury Studio</title>
-<meta name="description" content="Releases planned, clips posted, fans answered and the numbers explained. Epic Fury Studio for Mac and iPhone.">
-<meta name="theme-color" content="#0a0e1c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/home.css?v=4">
-<link rel="icon" href="/icon.png">
+<meta name="description" content="Merkshire Hub for Mac and iPhone. Releases planned, clips posted, fans answered and the numbers explained.">
+<meta name="theme-color" content="#e9d9cf">
+<link rel="canonical" href="https://epicfury.dev/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://epicfury.dev/"><meta property="og:title" content="Merkshire Hub"><meta property="og:description" content="Run the whole label from one app. On your Mac and your phone."><meta property="og:image" content="https://epicfury.dev/hub/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/hub/img/icon.png"><link rel="apple-touch-icon" href="/hub/img/icon.png">
+<link rel="preload" href="/hub/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/hub/css/style.css?v=1">
 </head>
 <body>
-<header class="bar">
-  <div class="bar-in">
-    <a class="mark" href="/"><img src="/icon-128.png" alt="">Epic Fury Studio</a>
-    <nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="track" aria-hidden="true"></div>
+
+<div id="cover" role="status">
+  <svg viewBox="28 28 260 204" aria-hidden="true"><path d="M43.2 29.7L95.1 29.6L99.9 30.2L102.2 31.0L107.1 34.6L120.6 49.2L155.8 84.7L156.8 86.3L157.1 88.7L156.4 92.3L155.4 94.5L153.2 97.3L117.9 132.2L114.7 134.7L111.7 135.7L110.0 136.0L106.1 135.3L96.0 133.0L49.4 120.4L46.0 119.2L41.1 116.8L38.1 114.8L35.3 112.5L31.6 108.4L30.5 105.9L30.0 103.3L29.8 98.9L29.7 41.0L29.9 38.4L30.4 36.1L32.4 32.4L34.1 31.3L36.7 30.3L39.3 29.8L43.2 29.7Z"/><path d="M235.0 30.6L279.3 30.4L282.9 31.5L285.7 33.9L286.2 38.6L286.1 88.6L285.5 92.4L284.2 94.8L282.5 96.7L280.8 97.8L258.9 108.6L220.3 126.4L176.9 146.9L163.5 153.0L158.4 154.2L153.3 154.1L149.4 153.2L144.4 150.3L141.9 148.2L139.7 145.5L139.0 144.5L138.3 141.7L138.0 137.8L137.9 122.3L138.2 120.2L139.3 117.9L157.0 99.0L161.0 95.4L171.5 86.7L181.2 77.4L201.8 56.7L210.3 47.3L218.4 39.2L223.0 34.0L224.9 32.6L228.0 31.3L231.4 30.8L235.0 30.6Z"/><path d="M281.7 116.9L283.6 119.3L284.9 121.8L285.8 125.7L286.0 129.9L286.1 220.8L285.9 223.1L285.4 224.7L284.6 226.1L282.5 228.4L280.1 229.6L277.7 230.1L262.1 230.3L177.2 230.4L173.7 230.1L170.6 228.7L168.8 226.4L167.7 224.2L167.2 221.8L167.0 218.9L167.0 169.0L167.6 165.2L169.6 161.0L173.1 158.3L177.7 155.8L265.1 115.7L269.7 114.4L274.2 114.3L278.7 115.4L281.7 116.9Z"/><path d="M50.8 130.6L90.5 142.2L129.8 154.1L135.9 156.2L137.5 157.0L138.7 157.8L140.5 160.6L141.5 163.1L142.2 166.4L142.5 169.9L142.4 220.3L141.8 224.1L139.8 228.4L137.3 229.9L134.6 230.2L40.4 230.5L35.6 230.1L32.6 228.2L30.6 225.0L30.1 223.1L29.9 220.9L29.7 139.7L29.9 133.8L30.5 132.0L32.4 129.6L33.6 128.7L36.5 127.8L38.1 127.7L41.4 128.0L50.8 130.6Z"/></svg>
+  <div id="load"><i></i></div><span class="sr">Loading Merkshire Hub</span>
+</div>
+
+<header>
+  <a class="brand" href="#top" data-go="0" aria-label="Merkshire Hub, back to the start"><svg id="hudmark" viewBox="28 28 260 204" aria-hidden="true"><path d="M43.2 29.7L95.1 29.6L99.9 30.2L102.2 31.0L107.1 34.6L120.6 49.2L155.8 84.7L156.8 86.3L157.1 88.7L156.4 92.3L155.4 94.5L153.2 97.3L117.9 132.2L114.7 134.7L111.7 135.7L110.0 136.0L106.1 135.3L96.0 133.0L49.4 120.4L46.0 119.2L41.1 116.8L38.1 114.8L35.3 112.5L31.6 108.4L30.5 105.9L30.0 103.3L29.8 98.9L29.7 41.0L29.9 38.4L30.4 36.1L32.4 32.4L34.1 31.3L36.7 30.3L39.3 29.8L43.2 29.7Z"/><path d="M235.0 30.6L279.3 30.4L282.9 31.5L285.7 33.9L286.2 38.6L286.1 88.6L285.5 92.4L284.2 94.8L282.5 96.7L280.8 97.8L258.9 108.6L220.3 126.4L176.9 146.9L163.5 153.0L158.4 154.2L153.3 154.1L149.4 153.2L144.4 150.3L141.9 148.2L139.7 145.5L139.0 144.5L138.3 141.7L138.0 137.8L137.9 122.3L138.2 120.2L139.3 117.9L157.0 99.0L161.0 95.4L171.5 86.7L181.2 77.4L201.8 56.7L210.3 47.3L218.4 39.2L223.0 34.0L224.9 32.6L228.0 31.3L231.4 30.8L235.0 30.6Z"/><path d="M281.7 116.9L283.6 119.3L284.9 121.8L285.8 125.7L286.0 129.9L286.1 220.8L285.9 223.1L285.4 224.7L284.6 226.1L282.5 228.4L280.1 229.6L277.7 230.1L262.1 230.3L177.2 230.4L173.7 230.1L170.6 228.7L168.8 226.4L167.7 224.2L167.2 221.8L167.0 218.9L167.0 169.0L167.6 165.2L169.6 161.0L173.1 158.3L177.7 155.8L265.1 115.7L269.7 114.4L274.2 114.3L278.7 115.4L281.7 116.9Z"/><path d="M50.8 130.6L90.5 142.2L129.8 154.1L135.9 156.2L137.5 157.0L138.7 157.8L140.5 160.6L141.5 163.1L142.2 166.4L142.5 169.9L142.4 220.3L141.8 224.1L139.8 228.4L137.3 229.9L134.6 230.2L40.4 230.5L35.6 230.1L32.6 228.2L30.6 225.0L30.1 223.1L29.9 220.9L29.7 139.7L29.9 133.8L30.5 132.0L32.4 129.6L33.6 128.7L36.5 127.8L38.1 127.7L41.4 128.0L50.8 130.6Z"/></svg><span>Merkshire Hub</span></a>
+  <nav id="nav" aria-label="Rooms">
+    <button data-go="1" data-copy="menu.plan">Plan</button><button data-go="2" data-copy="menu.make">Make</button><button data-go="3" data-copy="menu.post">Post</button><button data-go="4" data-copy="menu.fans">Fans</button><button data-go="5" data-copy="menu.learn">Learn</button>
+  </nav>
+  <div class="act">
+    <button id="sound" class="round" aria-pressed="false" aria-label="Turn Sound On"><i></i><i></i><i></i><i></i></button>
+    <button class="btn small" data-open="dl" data-copy="menu.get">Get the Hub</button>
   </div>
 </header>
 
-<main class="page" id="top">
-  <section class="hero">
-    <div class="hero-words" id="heroWords">
-      <h1>Your career, handled.<br>You keep making <em>music</em>.</h1>
-      <p class="lede">Releases planned, clips posted, fans answered, numbers explained. On your Mac and your phone.</p>
-      <div class="get" id="get">
-        <form class="field" id="form" novalidate>
-          <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" aria-label="Your email" spellcheck="false">
-          <button class="go" id="go" type="submit" aria-label="Download">
-            <span id="goLabel">Download</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17.5H6.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.6 8a4 4 0 0 1-.1 9.5H17"/><path d="M12 11v9"/><path d="m8.5 16.5 3.5 3.5 3.5-3.5"/></svg>
-          </button>
-        </form>
-        <form class="field code" id="cform" hidden novalidate>
-          <input id="who" autocomplete="name" placeholder="Your name" aria-label="Your name" spellcheck="false">
-          <input id="code" placeholder="Code" aria-label="Setup code" spellcheck="false" autocapitalize="characters">
-          <button class="go" id="cgo" type="submit" aria-label="Download"><span id="clab">Download</span></button>
-        </form>
-        <p class="miss" id="say" role="status" hidden></p>
-        <div class="wait" id="wait" hidden>
-          <div class="wait-top"><b id="waitHead">Join the waiting list</b><span>We'll email you when there's room.</span></div>
-          <form class="field" id="wform" novalidate>
-            <input id="wemail" type="email" inputmode="email" autocomplete="email" placeholder="Your email" aria-label="Your email for the waiting list" spellcheck="false">
-            <button class="go" id="wgo" type="submit"><span id="wlab">Join</span></button>
-          </form>
-          <label class="optin"><input type="checkbox" id="news">Send me the occasional update</label>
-          <button class="back" id="back" type="button">‹ I have an account</button>
-        </div>
-        <p class="invite" id="invite"><button type="button" id="toWait" hidden>Join the waiting list</button>Joining a team? <button type="button" id="toCode" class="soft">Setup code</button></p>
-        <div class="specs" id="specs">
-          <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.9-.8-3.1-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-1-2.4-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Mac with Apple silicon</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>iPhone</span>
-          <span class="chip soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6 10 4.6v6.9H3zM11 4.5 21 3v8.5H11zM3 12.5h7v6.9l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>Windows<i>Soon</i></span>
-        </div>
-      </div>
-    </div>
+<main id="top">
+<section class="panel" id="p0" aria-labelledby="h0">
+  <h1 id="h0" data-copy="hero.title">Run the whole label from one app.</h1>
+  <p data-copy="hero.text">Releases planned, clips posted, fans answered, numbers explained. On your Mac and your phone.</p>
+  <div class="row"><button class="btn" data-open="dl" data-copy="menu.get">Get the Hub</button><button class="btn ghost" id="playsound" data-copy="hero.sound">Play With Sound</button></div>
+  <p class="hint"><span data-copy="hero.hint">Scroll to step inside</span></p>
+</section>
 
-    <div class="stage" id="stage" aria-hidden="true">
-      <div class="float" id="float">
-        <div class="win">
-          <aside class="rail">
-            <div class="lights"><i></i><i></i><i></i></div>
-            <div class="who"><img src="/img/covers/tv-off.jpg" alt=""><span>GAWNE</span></div>
-            <div class="area on"><span class="ic">☀</span><span class="nm">Today</span></div>
-            <div class="area"><span class="ic">◈</span><span class="nm">Releases</span></div>
-            <div class="area"><span class="ic">✦</span><span class="nm">Make Videos</span></div>
-            <div class="area"><span class="ic">↗</span><span class="nm">Publish</span></div>
-            <div class="area"><span class="ic">▥</span><span class="nm">Analytics</span></div>
-          </aside>
-          <div class="main">
-            <div class="wbar"><h3>Today</h3><span class="sub" data-today></span><span class="sp"></span><span class="key">+ New</span></div>
-            <div class="wbody">
-              <div class="card">
-                <h4>Due this week<span class="sp"></span><svg class="mring" viewBox="0 0 20 20"><circle class="bg" cx="10" cy="10" r="7.5"/><circle class="fg" id="mfg" cx="10" cy="10" r="7.5" stroke-dasharray="47.1" stroke-dashoffset="35.3"/></svg></h4>
-                <div class="todo d"><span class="tick"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span><span class="t">Release-week content</span><span class="w">Thu</span></div>
-                <div class="todo" data-t><span class="tick"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span><span class="t">Promo campaign</span><span class="w">Thu</span></div>
-                <div class="todo" data-t><span class="tick"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span><span class="t">Song released</span><span class="w">Fri</span></div>
-                <div class="todo" data-t><span class="tick"><svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7"/></svg></span><span class="t">Update lukegawne.com</span><span class="w">Sat</span></div>
-              </div>
-              <div class="card">
-                <h4>Next release</h4>
-                <div class="rel"><img class="cov" src="/img/covers/tv-off.jpg" alt="" width="52" height="52"><div><b>TV OFF</b><br><span class="pill"><span data-out="2026-10-16">Out in 5 days</span></span></div></div>
-              </div>
-              <div class="card hide-s">
-                <h4>Posting this week</h4>
-                <div class="post"><span class="c">Teaser</span><span class="t">Performance</span><span class="w">Tue</span></div>
-                <div class="post"><span class="c">Teaser</span><span class="t">Hook</span><span class="w">Wed</span></div>
-                <div class="post"><span class="c">Out now</span><span class="t">Performance</span><span class="w">Fri</span></div>
-              </div>
-              <div class="card hide-s">
-                <h4>Streams</h4>
-                <svg class="spark" viewBox="0 0 200 58" preserveAspectRatio="none"><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="0.0,33.2 7.4,30.1 14.8,28.3 22.2,23.8 29.6,17.3 37.0,31.8 44.4,43.8 51.9,17.4 59.3,14.6 66.7,14.0 74.1,12.2 81.5,12.5 88.9,36.1 96.3,44.8 103.7,15.2 111.1,12.0 118.5,11.0 125.9,15.3 133.3,19.1 140.7,37.7 148.1,52.0 155.6,31.3 163.0,22.6 170.4,9.2 177.8,8.8 185.2,6.0 192.6,28.9 200.0,47.3"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="phone">
-          <div class="screen">
-            <div class="notch"></div>
-            <div class="ph">
-              <h5>Review</h5>
-              <div class="push"><img src="/icon-128.png" alt=""><div><b>Epic Fury Studio</b><span>6 new TV OFF clips to review</span></div></div>
-              <div class="ptile">
-                <div><img src="/img/clips/i-m-not-okay-city-view.jpg" alt=""></div>
-                <div><img src="/img/clips/i-m-not-okay-head-down.jpg" alt=""></div>
-                <div><img src="/img/clips/iceman-bear-and-gawne.jpg" alt=""></div>
-                <div><img src="/img/clips/iceman-mascot-dance.jpg" alt=""></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <img class="badge" src="/icon-128.png" alt="">
-      </div>
-    </div>
-    <button class="cue" id="cue" type="button">See how it works<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-  </section>
+<section class="panel" id="p1" aria-labelledby="h1">
+  <h2 id="h1" data-copy="plan.title">Set the date. The plan builds itself.</h2>
+  <p data-copy="plan.text">Pick a release day. Every step gets the day it is due.</p>
+  <div class="card plan">
+    <div class="pick"><button class="round" id="prevw" aria-label="One Week Earlier"><svg viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><div aria-live="polite"><small>Release Day</small><b id="relday"></b></div><button class="round" id="nextw" aria-label="One Week Later"><svg viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button></div>
+    <ol id="planlist"></ol>
+  </div>
+</section>
+
+<section class="panel" id="p2" aria-labelledby="h2">
+  <h2 id="h2" data-copy="make.title">One shoot. Dozens of clips.</h2>
+  <p data-copy="make.text">Cut to the beat, with the lyrics timed in. Spin the clips and tap one to look closer.</p>
+  <div class="row"><button class="btn" id="roll" data-copy="make.button">Roll Camera</button></div>
+</section>
+
+<section class="panel" id="p3" aria-labelledby="h3">
+  <h2 id="h3" data-copy="post.title">Every account, at once.</h2>
+  <p data-copy="post.text">Each arch is an account. Send a clip through one, or through all four.</p>
+  <div class="card" id="pf"><div class="four"><button>Instagram</button><button>TikTok</button><button>YouTube</button><button>Facebook</button></div><button class="btn wide" data-copy="post.button">Post to All Four</button><p id="posted" class="say" aria-live="polite" data-copy="post.note">Nothing posts unless a person chooses it.</p></div>
+</section>
+
+<section class="panel" id="p4" aria-labelledby="h4">
+  <h2 id="h4" data-copy="fans.title">Every fan, one inbox.</h2>
+  <p data-copy="fans.text">Comments from every account in one place. Answer one and watch it rise.</p>
+  <div class="card fan"><div class="top"><small id="fanfrom"></small><small id="fann"></small></div><p id="fantext" aria-live="polite" data-copy-id="fans.comment1"></p><p id="fanreply" hidden><small>Your reply</small><span data-copy="fans.reply">Thank you 🙏 TV OFF is out now</span></p><div class="row"><button class="btn" id="sendr">Send Reply</button><button class="btn ghost" id="nextf">Next Comment</button></div></div>
+</section>
+
+<section class="panel" id="p5" aria-labelledby="h5">
+  <h2 id="h5" data-copy="learn.title">Numbers that tell you what to do next.</h2>
+  <p data-copy="learn.text">Four weeks of streams, a column of light for each day. Run your finger across them.</p>
+  <div class="card day"><div id="dayread" aria-live="polite"><b>Four weeks</b><span>10 Aug to 6 Sep</span></div><p><small>Next Step</small><span data-copy="learn.next">Streams drop 23% on Sundays and peak on Fridays. Post midweek.</span></p><p class="say" data-copy="learn.note">Column heights are an example.</p></div>
+</section>
+
+<section class="panel end" id="p6" aria-labelledby="h6">
+  <h2 id="h6" data-copy="end.title">Spend your time on the music.</h2>
+  <div class="foot">
+    <div class="row"><button class="btn" data-open="dl" data-copy="menu.get">Get the Hub</button><button class="btn ghost" data-go="0" data-copy="end.again">Back to Morning</button></div>
+    <p class="req" data-copy="end.needs">Mac with Apple silicon, macOS 15 or later, and iPhone</p>
+    <footer><span>© 2026 Merkshire Hub</span><button data-open="acc">Your Accounts</button><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/data-deletion">Data Deletion</a></footer>
+  </div>
+</section>
 </main>
 
-<div class="scenes" id="scenes">
-  <section class="scene" aria-label="Today"><div class="scene-in" data-big="Today">
-    <div class="sl">
-      <div class="sl-words"><span class="kick">Today</span><h2>Wake up knowing what matters</h2><p>What's due, what's out next and what's posting, on one screen.</p></div>
-      <div class="sl-mock"><div class="mk">
-        <div class="mk-bar"><b>Today</b><span data-today></span></div>
-        <div class="mk-list">
-          <div class="mk-row" style="--i:0"><span class="tk"></span><span>Content ready for release week</span><em>Thu</em></div>
-          <div class="mk-row" style="--i:1"><span class="tk"></span><span>Pre-release promo campaign</span><em>Thu</em></div>
-          <div class="mk-row" style="--i:2"><span class="tk"></span><span>Song released</span><em>Fri</em></div>
-          <div class="mk-row" style="--i:3"><span class="tk"></span><span>Update lukegawne.com</span><em>Sat</em></div>
-        </div>
-        <div class="mk-next"><img src="/img/covers/tv-off.jpg" alt=""><div><b>TV OFF</b><span><span data-out="2026-10-16">Out in 5 days</span></span></div></div>
-      </div></div>
-    </div>
-  </div></section>
-  <section class="scene" aria-label="Releases"><div class="scene-in" data-big="Releases">
-    <div class="sl flip">
-      <div class="sl-words"><span class="kick">Releases</span><h2>Set the date. The plan builds itself.</h2><p>Masters, artwork, pitches, lyrics and registrations, each with a day it's due.</p></div>
-      <div class="sl-mock"><div class="mk">
-        <div class="mk-bar"><img class="mk-cov" src="/img/covers/tv-off.jpg" alt=""><b>TV OFF</b><span>Out Fri 16 Oct</span></div>
-        <div class="road" style="--done:0.5">
-          <div class="stop" style="--i:0"><i></i><span>Lyrics</span><em>Done</em></div>
-          <div class="stop" style="--i:1"><i></i><span>Splits</span><em>Done</em></div>
-          <div class="stop now" style="--i:2"><i></i><span>Final files</span><em>Now</em></div>
-          <div class="stop" style="--i:3"><i></i><span>Thumbnail</span><em>Next</em></div>
-          <div class="stop" style="--i:4"><i></i><span>Out</span><em>Fri</em></div>
-        </div>
-      </div></div>
-    </div>
-  </div></section>
-  <section class="scene" aria-label="Post in volume"><div class="scene-in" data-big="Volume">
-    <div class="sl">
-      <div class="sl-words"><span class="kick">Post in volume</span><h2>One shoot. Dozens of clips. Every account.</h2><p>Cut to the beat, lyrics timed in, posted to TikTok, Reels, Shorts and Facebook at once.</p></div>
-      <div class="sl-mock"><div class="fan">
-        <i style="--r:-14deg;--x:-118px;--i:0"><img src="/img/clips/i-m-not-okay-city-view.jpg" alt="" loading="lazy"><b>City view</b></i>
-        <i style="--r:-5deg;--x:-40px;--i:1"><img src="/img/clips/i-m-not-okay-head-down.jpg" alt="" loading="lazy"><b>Head down</b></i>
-        <i style="--r:5deg;--x:40px;--i:2"><img src="/img/clips/iceman-bear-and-gawne.jpg" alt="" loading="lazy"><b>The bear</b></i>
-        <i style="--r:14deg;--x:118px;--i:3"><img src="/img/clips/iceman-mascot-dance.jpg" alt="" loading="lazy"><b>Mascot dance</b></i>
-        <div class="plats"><span style="--i:0">TikTok</span><span style="--i:1">Reels</span><span style="--i:2">Shorts</span><span style="--i:3">Facebook</span></div>
-      </div></div>
-    </div>
-  </div></section>
-  <section class="scene" aria-label="Your community"><div class="scene-in" data-big="Fans">
-    <div class="sl flip">
-      <div class="sl-words"><span class="kick">Your community</span><h2>Every fan, one inbox</h2><p>Comments from every account in one place, answered without opening four apps.</p></div>
-      <div class="sl-mock"><div class="mk chat">
-        <div class="msg" style="--i:0"><span>I can&#x27;t relate but fr got goosebumps 🔥</span><em>Instagram</em></div>
-        <div class="msg" style="--i:1"><span>This is a great way to pay homage to Em. Good job.</span><em>Instagram</em></div>
-        <div class="msg" style="--i:2"><span>He is sooo good!!!Song is fire!!! 🔥💯💯💯🔥</span><em>Instagram</em></div>
-        <div class="msg me" style="--i:3"><span>Thank you 🙏 TV OFF is out Fri 16 Oct</span></div>
-      </div></div>
-    </div>
-  </div></section>
-  <section class="scene" aria-label="Know what works"><div class="scene-in" data-big="Insight">
-    <div class="sl">
-      <div class="sl-words"><span class="kick">Know what works</span><h2>Numbers that tell you what to do next</h2><p>Streams, views and watch time for every song, turned into a plain next step.</p></div>
-      <div class="sl-mock"><div class="mk">
-        <div class="mk-bar"><b>GAWNE streams</b><span>10 Aug to 6 Sep</span></div>
-        <svg class="line" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><polyline pathLength="1" fill="none" stroke="var(--good)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="0.0,63.7 11.1,57.3 22.2,53.5 33.3,44.3 44.4,31.1 55.6,60.8 66.7,85.2 77.8,31.4 88.9,25.6 100.0,24.3 111.1,20.6 122.2,21.2 133.3,69.5 144.4,87.3 155.6,26.9 166.7,20.3 177.8,18.2 188.9,26.9 200.0,34.7 211.1,72.8 222.2,102.0 233.3,59.6 244.4,42.0 255.6,14.6 266.7,13.7 277.8,8.0 288.9,54.9 300.0,92.5"/></svg>
-        <div class="next"><b>Next step</b>Streams drop 23% on Sundays and peak on Fridays. Post the TV OFF clips midweek.</div>
-      </div></div>
-    </div>
-  </div></section>
-  <section class="scene" aria-label="On your phone"><div class="scene-in" data-big="Pocket">
-    <div class="sl flip">
-      <div class="sl-words"><span class="kick">On your phone</span><h2>Your studio in your pocket</h2><p>Tick things off, review new videos and answer your team, with a nudge when something needs you.</p></div>
-      <div class="sl-mock"><div class="ph2">
-        <div class="ph2-screen">
-          <div class="ph2-push"><img src="/icon-128.png" alt=""><div><b>Epic Fury Studio</b><span>6 new TV OFF clips to review</span></div></div>
-          <div class="ph2-tiles">
-            <img style="--i:0" src="/img/clips/iceman-bear-and-gawne.jpg" alt="" loading="lazy">
-            <img style="--i:1" src="/img/clips/iceman-mascot-dance.jpg" alt="" loading="lazy">
-            <img style="--i:2" src="/img/clips/king-kong-hands-up.jpg" alt="" loading="lazy">
-            <img style="--i:3" src="/img/clips/king-kong-live-set.jpg" alt="" loading="lazy">
-          </div>
-        </div>
-      </div></div>
-    </div>
-  </div></section>
-  <section class="end">
-    <div><h2>Spend your time<br>on the <em>music</em>.</h2>
-    <p>Anyone can start a studio. Download it and set it up in minutes.</p>
-    <button class="go" id="endWait" type="button">Download</button></div>
-  </section>
-</div>
-
-<footer>
-  <span>© 2026 Epic Fury Studio</span><span class="sp"></span>
-  <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#accounts" id="accLink">Your accounts</a><a href="/data-deletion">Data deletion</a>
-</footer>
-
-<dialog class="prose sheet" id="accounts" aria-labelledby="accH">
-  <div class="sheet-top"><h2 id="accH">Your accounts</h2><button class="x" type="button" id="accClose" aria-label="Close">✕</button></div>
-  <p>You sign in on the platform's own page (TikTok, YouTube, Instagram or Facebook) and approve the connection there. The app never sees your password. The access token it receives is stored on your own computer.</p>
-  <div class="note"><p>Nothing is posted unless a person chooses to post it. The app does not read your feed, your messages or your browsing activity, and it does not post on a schedule you did not set.</p></div>
-  <h3>Why it asks to read as well as publish</h3>
-  <p>For the accounts you connect, the app also asks for <strong>read-only</strong> access to that account's own details and its own performance figures. On YouTube that means two things and no more:</p>
-  <ul>
-    <li><strong>See your YouTube account</strong>: the channel's name, its video list and its public counts, so a video the app published is matched to the right channel.</li>
-    <li><strong>See your YouTube Analytics reports</strong>: views, watch time, traffic sources and audience figures for that channel's own videos.</li>
-  </ul>
-  <p>These are read-only and cannot change, upload or delete anything. A channel can be connected for analytics alone, with no ability to publish to it. A channel connected for publishing also lets the app add the song's lyrics to an uploaded video as subtitles, and post a reply to a comment when a team member presses Reply. It never edits or deletes anything on the channel.</p>
-  <p>The figures stay on the Mac that read them and are shared only with members of the same team who have access to that artist. They are not sold or used for advertising. Disconnect any account inside the app, or revoke access from the platform's own settings (for Google accounts, at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>). The <a href="/privacy">Privacy Policy</a> lists everything that is stored and where.</p>
+<dialog id="dl" aria-labelledby="dlh">
+  <button class="round x" data-close aria-label="Close"><svg viewBox="0 0 20 20"><path d="m5.5 5.5 9 9m0-9-9 9"/></svg></button>
+  <svg class="dm" viewBox="28 28 260 204" aria-hidden="true"><path d="M43.2 29.7L95.1 29.6L99.9 30.2L102.2 31.0L107.1 34.6L120.6 49.2L155.8 84.7L156.8 86.3L157.1 88.7L156.4 92.3L155.4 94.5L153.2 97.3L117.9 132.2L114.7 134.7L111.7 135.7L110.0 136.0L106.1 135.3L96.0 133.0L49.4 120.4L46.0 119.2L41.1 116.8L38.1 114.8L35.3 112.5L31.6 108.4L30.5 105.9L30.0 103.3L29.8 98.9L29.7 41.0L29.9 38.4L30.4 36.1L32.4 32.4L34.1 31.3L36.7 30.3L39.3 29.8L43.2 29.7Z"/><path d="M235.0 30.6L279.3 30.4L282.9 31.5L285.7 33.9L286.2 38.6L286.1 88.6L285.5 92.4L284.2 94.8L282.5 96.7L280.8 97.8L258.9 108.6L220.3 126.4L176.9 146.9L163.5 153.0L158.4 154.2L153.3 154.1L149.4 153.2L144.4 150.3L141.9 148.2L139.7 145.5L139.0 144.5L138.3 141.7L138.0 137.8L137.9 122.3L138.2 120.2L139.3 117.9L157.0 99.0L161.0 95.4L171.5 86.7L181.2 77.4L201.8 56.7L210.3 47.3L218.4 39.2L223.0 34.0L224.9 32.6L228.0 31.3L231.4 30.8L235.0 30.6Z"/><path d="M281.7 116.9L283.6 119.3L284.9 121.8L285.8 125.7L286.0 129.9L286.1 220.8L285.9 223.1L285.4 224.7L284.6 226.1L282.5 228.4L280.1 229.6L277.7 230.1L262.1 230.3L177.2 230.4L173.7 230.1L170.6 228.7L168.8 226.4L167.7 224.2L167.2 221.8L167.0 218.9L167.0 169.0L167.6 165.2L169.6 161.0L173.1 158.3L177.7 155.8L265.1 115.7L269.7 114.4L274.2 114.3L278.7 115.4L281.7 116.9Z"/><path d="M50.8 130.6L90.5 142.2L129.8 154.1L135.9 156.2L137.5 157.0L138.7 157.8L140.5 160.6L141.5 163.1L142.2 166.4L142.5 169.9L142.4 220.3L141.8 224.1L139.8 228.4L137.3 229.9L134.6 230.2L40.4 230.5L35.6 230.1L32.6 228.2L30.6 225.0L30.1 223.1L29.9 220.9L29.7 139.7L29.9 133.8L30.5 132.0L32.4 129.6L33.6 128.7L36.5 127.8L38.1 127.7L41.4 128.0L50.8 130.6Z"/></svg>
+  <h3 id="dlh" data-copy="download.title">Get the Hub</h3>
+  <div class="tabs" role="tablist"><button role="tab" id="ta" aria-selected="true" aria-controls="pa" data-copy="download.account">I Have an Account</button><button role="tab" id="tb" aria-selected="false" aria-controls="pb" tabindex="-1" data-copy="download.code">I Have a Setup Code</button></div>
+  <div id="pa" role="tabpanel" aria-labelledby="ta"><p data-copy="download.accountText">Download the app, open it and sign in. Your artists, releases and clips are waiting.</p></div>
+  <div id="pb" role="tabpanel" aria-labelledby="tb" hidden><p data-copy="download.codeText">Download the app, open it and enter the setup code your team sent you.</p></div>
+  <form id="mail" class="ask" novalidate hidden><label>Your email<input id="email" type="email" inputmode="email" autocomplete="email" spellcheck="false"></label></form>
+  <form id="codes" class="ask" novalidate hidden><label>Your name<input id="who" autocomplete="name" spellcheck="false"></label><label>Setup code<input id="code" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false"></label></form>
+  <button class="btn wide" id="get" data-copy="download.button">Download for Mac</button>
+  <p id="phone" data-copy="download.phone" hidden>The app downloads to a Mac. Send yourself this page, then open it there.</p>
+  <p id="dsay" role="status" hidden></p>
+  <ol id="next" hidden><li>Open <b id="file"></b> from your Downloads.</li><li>Drag the app into Applications.</li><li>Open it from there.</li></ol>
+  <p class="req" data-copy="download.needs">Mac with Apple silicon, macOS 15 or later. Also on iPhone.</p>
+  <p class="req">Always the newest version. Some file names and sign-in pages still say Epic Fury Studio, the app's earlier name.</p>
 </dialog>
 
-<script src="/home.js?v=8" defer></script>
+<dialog id="acc" aria-labelledby="ach">
+  <button class="round x" data-close aria-label="Close"><svg viewBox="0 0 20 20"><path d="m5.5 5.5 9 9m0-9-9 9"/></svg></button>
+  <h3 id="ach">Your Accounts</h3>
+  <div class="long">
+  <p>Merkshire Hub was called Epic Fury Studio. Some sign-in pages, and the privacy policy and terms, still use that name.</p>
+  <p>You sign in on the platform's own page (TikTok, YouTube, Instagram or Facebook) and approve the connection there. The app never sees your password. The access token it receives is stored on your own computer.</p>
+  <p>Nothing is posted unless a person chooses to post it. The app does not read your feed, your messages or your browsing activity, and it does not post on a schedule you did not set.</p>
+  <h4>Why it asks to read as well as publish</h4>
+  <p>For the accounts you connect, the app also asks for <b>read-only</b> access to that account's own details and its own performance figures. On YouTube that means two things and no more:</p>
+  <ul><li><b>See your YouTube account</b>: the channel's name, its video list and its public counts, so a video the app published is matched to the right channel.</li><li><b>See your YouTube Analytics reports</b>: views, watch time, traffic sources and audience figures for that channel's own videos.</li></ul>
+  <p>These are read-only and cannot change, upload or delete anything. A channel can be connected for analytics alone, with no ability to publish to it. A channel connected for publishing also lets the app add the song's lyrics to an uploaded video as subtitles, and post a reply to a comment when a team member presses Reply. It never edits or deletes anything on the channel.</p>
+  <p>The figures stay on the Mac that read them and are shared only with members of the same team who have access to that artist. They are not sold or used for advertising. Disconnect any account inside the app, or revoke access from the platform's own settings (for Google accounts, at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>). The <a href="/privacy">Privacy Policy</a> lists everything that is stored and where.</p>
+  </div>
+</dialog>
+
+<noscript><style>#cover,#gl,#track{display:none}.panel{position:static!important;transform:none!important;margin:0 auto}</style></noscript>
+<script type="module" src="/hub/js/main.js?v=1"></script>
 </body>
 </html>
