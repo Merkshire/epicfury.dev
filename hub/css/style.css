@@ -80,3 +80,10 @@ dialog[open]{animation:pop .5s cubic-bezier(.2,.9,.2,1)}@keyframes pop{from{opac
 }
 
 @media(max-width:440px){.tabs button{font-size:13.5px;letter-spacing:-.01em}}
+/* the name stays on one line; when the button beside it leaves no room, the name drops out of sight and the mark stays */
+.brand{min-width:0;max-width:100%;height:44px;flex-wrap:wrap;align-content:flex-start;overflow:hidden}
+.brand::before{content:"";width:0;height:44px;margin-right:-11px}
+.brand span{white-space:nowrap;line-height:44px}
+header .btn{white-space:nowrap}
+@media(max-width:440px){header{grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding-left:16px;padding-right:16px}.brand{gap:8px}.brand::before{margin-right:-8px}.act{gap:8px}header .btn.small{padding-left:14px;padding-right:14px}}
+@media(max-width:380px){header{column-gap:6px;padding-left:14px;padding-right:14px}.brand{gap:7px}.brand::before{margin-right:-7px}.act{gap:6px}header .btn.small{padding-left:12px;padding-right:12px;font-size:14.5px}}

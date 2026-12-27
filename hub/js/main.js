@@ -1,7 +1,7 @@
-import { T, Stage, U, clamp, lerp, smooth } from './engine.js?v=e7f4ce27';
-import { World } from './world.js?v=e7f4ce27';
-import { Sound } from './audio.js?v=e7f4ce27';
-import { say, onWords, ready, preview } from './copy.js?v=e7f4ce27';
+import { T, Stage, U, clamp, lerp, smooth } from './engine.js?v=7c000cec';
+import { World } from './world.js?v=7c000cec';
+import { Sound } from './audio.js?v=7c000cec';
+import { say, onWords, ready, preview } from './copy.js?v=7c000cec';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const root = document.documentElement, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -139,7 +139,7 @@ async function boot() {
   const dress = (t, im) => { t.image = im; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = phone ? 4 : 8; t.needsUpdate = true; return t; };
   const pic = async u => { const im = new Image(); im.src = u; await im.decode(); return im; };
   // only what the first view shows is waited for
-  const [data, dawn, label] = await Promise.all([import('./world-data.js?v=e7f4ce27').then(m => { tick(); const s = atob(m.default), a = new Uint8Array(s.length); for (let i = 0; i < a.length; i++) a[i] = s.charCodeAt(i); return { meta: m.meta, leaves: m.leaves, cypress: m.cypress, bin: a }; }), pic(`/hub/lm/dawn-${early}.webp`).then(tick), pic('/hub/img/cover.webp'), Promise.race([document.fonts.load('600 40px Inter').catch(() => 0), nap(3000)]), ready]);
+  const [data, dawn, label] = await Promise.all([import('./world-data.js?v=7c000cec').then(m => { tick(); const s = atob(m.default), a = new Uint8Array(s.length); for (let i = 0; i < a.length; i++) a[i] = s.charCodeAt(i); return { meta: m.meta, leaves: m.leaves, cypress: m.cypress, bin: a }; }), pic(`/hub/lm/dawn-${early}.webp`).then(tick), pic('/hub/img/cover.webp'), Promise.race([document.fonts.load('600 40px Inter').catch(() => 0), nap(3000)]), ready]);
   const d0 = dress(new T.Texture(), dawn), lm = {}; for (const k of ORD) lm[k] = d0; const cover = dress(new T.Texture(), label), clips = [1, 2, 3, 4, 5, 6, 7, 8].map(() => new T.Texture());
   await breathe(); world = await new World(stage, data, { lm, cover, clips }, phone).build(breathe); tick(); S.world = world; S.stage = stage; S.U = U; plan(); showFan(0, 0); resize(); addEventListener('resize', resize);
   S.t = S.tt = y2t(scrollY); r.initTexture(d0); await breathe(); await r.compileAsync(stage.scene, stage.cam); tick(); frame(.001, 20); root.classList.add('ready'); S.ready = true; last = performance.now(); requestAnimationFrame(loop);
