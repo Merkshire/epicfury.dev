@@ -20,7 +20,7 @@ css:`
 .m-house[data-tab=live]{--bg:#211d0b;--ac:#ffe08a;--ac-ink:#241d02;--s-bg:#2b2611;--s-field:#403a20}
 .m-house[data-tab=shop]{--bg:#120d52;--ac:#d9d2ff;--ac-ink:#150c5c;--s-bg:#1b1566;--s-field:#322b86}
 .m-house .bar::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;background:linear-gradient(var(--s-bg) 74%,transparent);opacity:0;transition:opacity .25s;pointer-events:none}.m-house .bar.sol::before{opacity:1}
-.m-house .bar{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:6px;padding:10px 14px}.m-house .logo{width:44px;height:44px;display:grid;place-items:center;margin-right:auto}
+.m-house .bar{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:6px;padding:calc(10px + var(--st,0px)) 14px 10px}.m-house .logo{width:44px;height:44px;display:grid;place-items:center;margin-right:auto}
 .m-house .rooms{position:absolute;inset:0}
 .m-house .room{position:absolute;inset:0;padding-bottom:84px;visibility:hidden;transform:translateX(calc(var(--k,1)*46px)) scale(.965);opacity:0;transition:transform .5s var(--spring),opacity .22s,visibility 0s .3s}
 .m-house .room.on{visibility:visible;transform:none;opacity:1;transition:transform .55s var(--spring),opacity .3s .05s}
