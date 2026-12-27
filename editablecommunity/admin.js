@@ -15,6 +15,7 @@ Z.rows=c=>A.rows(c,Z.seed(c));
 Z.set=(k)=>A.one('set',k);
 
 /* ---------- small pieces ---------- */
+const tapped=()=>Object.values(S.like).some(Boolean)||Object.keys(S.polls).length||Object.values(S.pc).some(l=>l.length)||Object.entries(S.tot).some(([k,v])=>v&&/^(like|poll):/.test(k));
 const real='<i class="z-tg z-re">From Grouped</i>',eg='<i class="z-tg">Example</i>';Object.assign(Z,{real,eg});
 Z.btn=(l,do_,c='',i='')=>`<button type="button" class="z-b ${c}" data-do="${esc(do_)}">${i?ic(i,18,2.1):''}<span>${l}</span></button>`;
 Z.pill=(t,c='')=>`<i class="z-pl ${c}">${esc(t)}</i>`;
@@ -127,7 +128,7 @@ Z.draw=()=>{if(!el||!opened)return;const [n,k]=find(),rid=Z.path[2]&&decodeURICo
  if(rid&&p.view1&&Z.path[3]!=='edit'&&!/^new(-|$)/.test(rid)){const r=Z.get(k,rid)||(p.rows&&p.rows().find(r=>r.id===rid));if(!r)return Z.go(back2(),1);title=p.view1.title(r);acts=p.view1.acts?p.view1.acts(r):'';h=p.view1.html(r);bk=1}
  else if(rid&&p.form){h=openEd(k,rid);if(h===null)return Z.go(back2(),1);title=ed.isNew?(p.newTitle||'New '+p.one.toLowerCase()):p.edTitle?p.edTitle(ed.v):'Edit '+p.one.toLowerCase();acts=saveBtns();bk=1}
  else if(p.single){h=openEd(k,p.single());acts=saveBtns()}
- else{h=p.html?p.html():listHtml(k,p);acts=(p.head?p.head():'')+(p.make&&!(p.nomake&&p.nomake())?Z.btn(p.make,'new','z-p','plus'):'')}
+ else{h=p.html?p.html():listHtml(k,p);if((p===Z.PAGE.home||p===Z.PAGE.stats||p===Z.PAGE.statposts)&&tapped())h=h.replaceAll('From Grouped</i>','Grouped + this site</i>');acts=(p.head?p.head():'')+(p.make&&!(p.nomake&&p.nomake())?Z.btn(p.make,'new','z-p','plus'):'')}
  el.dataset.sec=n.k;el.dataset.page=k;el.classList.toggle('z-in',!!bk);
  main.innerHTML=`<header class="z-h">${bk?`<button type="button" class="z-ib z-bkb" data-goto="${back()}" aria-label="Back to ${esc(p.many||n.l)}">${ic('back',22,2.2)}</button>`:''}<h1>${esc(title)}</h1><div class="z-ac">${acts}</div></header>${!bk&&n.pages&&n.pages.length>1?`<nav class="z-subs" aria-label="${n.l}">${n.pages.map(q=>`<button type="button" data-goto="${n.k}/${q[0]}" ${q[0]===k?'aria-current="page"':''}>${q[1]}</button>`).join('')}</nav>`:''}<div class="z-pg">${h}</div>`;
  main.dataset.at=Z.path.join('/');$$('.z-navl',el).forEach(e=>e.innerHTML=navHtml());$('.z-where',el).textContent=n.l;if(ed)preview();const m=bk?!ed&&p.view1&&p.view1.mount:p.mount;m&&m(main,rid);$$('.z-ch',main).forEach(e=>ro.observe(e));sc.scrollTop=keep;const cur=$('.z-top .z-navl [aria-current],.z-top .z-ng.on',el);cur&&cur.scrollIntoView&&cur.offsetParent&&(cur.closest('.z-navl').scrollLeft=cur.offsetLeft-80);const sb=$('.z-subs [aria-current]',main);if(sb)sb.parentNode.scrollLeft=sb.offsetLeft-60};
@@ -567,7 +568,7 @@ G.invite={one:'Link',many:'Invite link',title:'Invite link',html:()=>`<div class
 
 /* ---------- store ---------- */
 const sold=p=>Z.rows('orders').filter(o=>o.prod===p.id&&o.st!=='back').reduce((a,o)=>a+o.q,0),wants=p=>(p.want||0)+(S.want[p.id]?1:0)+(S.tot['want:'+p.id+':0']||0),isCd=p=>A.sells(p);
-G.prods={one:'Product',many:'Products',make:'New product',view:'tile',first:'Product',heads:['Price','Sold','Votes'],find:p=>p.name+' '+p.sub,tabs:[['For sale',p=>isCd(p)&&(!p.st||p.st==='live')],['Ideas',p=>!isCd(p)&&(!p.st||p.st==='live')],['Drafts',p=>p.st==='draft'],['Archived',p=>p.st==='arch']],
+G.prods={one:'Product',many:'Products',make:'New product',view:'tile',first:'Product',heads:['Price','Example sales','Votes'],find:p=>p.name+' '+p.sub,tabs:[['For sale',p=>isCd(p)&&(!p.st||p.st==='live')],['Ideas',p=>!isCd(p)&&(!p.st||p.st==='live')],['Drafts',p=>p.st==='draft'],['Archived',p=>p.st==='arch']],
  row:p=>({img:p.img,title:p.name,sub:p.sub,cells:[isCd(p)?usd(+p.price||0):'Concept',isCd(p)?num(sold(p)):'',isCd(p)?'':num(wants(p))],pills:[p.out?pill('Sold out','z-no1'):'',!isCd(p)&&wants(p)?pill(wants(p)+' votes','z-ok'):'']}),
  acts:p=>[['Edit','pen',()=>Z.go('store/prods/'+p.id+'/edit')],!isCd(p)&&['Put it on sale','shop',()=>{Z.put('prods',p.id,{sale:1,price:+p.price||45},{undo:'On sale at '+usd(+p.price||45)});Z.draw()}],isCd(p)&&[p.out?'Back in stock':'Mark as sold out','x',()=>{Z.put('prods',p.id,{out:p.out?0:1},{undo:p.out?'Back in stock':'Sold out'});Z.draw()}],[p.st==='arch'?'Put it back':'Archive','folder',()=>{Z.put('prods',p.id,{st:p.st==='arch'?'live':'arch'},{undo:p.st==='arch'?'Back in the store':'Archived'});Z.draw()}],p.own&&kill('prods',p.id,'Product deleted','store/prods')],
  blank:()=>({name:'',sub:'',text:'',img:'',price:35,sale:1,kind:'c',type:'one',st:'draft',opts:[]}),load:p=>({type:'one',...p,sale:p.kind==='cd'?1:p.sale||0,opts:p.opts||[]}),
