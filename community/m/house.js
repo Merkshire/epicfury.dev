@@ -25,8 +25,8 @@ css:`
 .m-house .room{position:absolute;inset:0;padding-bottom:84px;visibility:hidden;transform:translateX(calc(var(--k,1)*46px)) scale(.965);opacity:0;transition:transform .5s var(--spring),opacity .22s,visibility 0s .3s}
 .m-house .room.on{visibility:visible;transform:none;opacity:1;transition:transform .55s var(--spring),opacity .3s .05s}
 .m-house[data-dir=f] .room:not(.on){--k:-1}.m-house[data-dir=b] .room:not(.on){--k:1}
-.m-house .win{position:relative;height:min(47cqh,390px);overflow:hidden}.m-house .win .vid{position:absolute;inset:0;transform:translateY(calc(var(--y,0)*.34px)) scale(1.02)}
-.m-house .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.28),transparent 26%,transparent 50%,var(--bg) 99%);transition:background .5s}
+.m-house .win{position:relative;height:min(47cqh,390px);overflow:hidden;overflow:clip}.m-house .win .vid{position:absolute;inset:0;transform:translateY(calc(var(--y,0)*.34px)) scale(1.02)}
+.m-house .fade{position:absolute;inset:0 0 -3px;background:linear-gradient(to bottom,rgba(0,0,0,.28),transparent 26%,transparent 50%,var(--bg) 99%);transition:background .5s}
 .m-house .nm{position:absolute;left:20px;right:20px;bottom:8px}.m-house h1{font-family:var(--dfont);font-weight:800;font-size:clamp(58px,18cqw,78px);line-height:.88;letter-spacing:-.012em}.m-house .nm p{margin-top:9px;font-size:16px;opacity:.86}
 .m-house .in{padding:18px 20px 30px}
 .m-house .post{margin-bottom:34px}.m-house .post h2,.m-house .sec{font-family:var(--dfont);font-weight:700;font-size:30px;line-height:1}.m-house .post .tx{margin-top:8px;font-size:16px;color:var(--s-dim)}.m-house .post .poll{margin-top:14px}
