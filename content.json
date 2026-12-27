@@ -39,7 +39,7 @@
           "id": "menu.get",
           "name": "Download button",
           "max": 18,
-          "text": "Get the Hub"
+          "text": "Download Hub"
         }
       ]
     },
@@ -63,7 +63,7 @@
           "id": "hero.sound",
           "name": "Sound button",
           "max": 22,
-          "text": "Play With Sound"
+          "text": "Turn on sound"
         },
         {
           "id": "hero.hint",
