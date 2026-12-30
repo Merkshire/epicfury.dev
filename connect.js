@@ -21,14 +21,11 @@
  * else's account away, so there are none — and there is no build step that could
  * quietly add one either.
  *
- * NO DEEP LINK, ON PURPOSE
- * The obvious nicety is an "Open in Clip Studio" button that hands the code
- * straight to the app. That needs a registered URL scheme, and Clip Studio has
- * none: its bundle (com.gawne.clipstudio) declares no CFBundleURLTypes, so
- * clipstudio://… resolves to nothing on every Mac it is installed on. Inventing
- * one here would produce a button that silently does nothing, which is worse
- * than a copy control that works. If a scheme is ever registered in the app
- * bundle, this is the file that grows the button. */
+ * STRAIGHT BACK TO THE HUB
+ * "Finish in Merkshire Hub" is a merkshire-hub:// link: it hands this address's
+ * own query to the app on this same Mac and to nothing else. The Hub takes it
+ * only for the attempt it is waiting on, by `state`. A Hub without the link
+ * ignores it, so Copy stays. Only a page with data-open has the button. */
 
 (function () {
   'use strict';
@@ -86,6 +83,14 @@
    * is what refuses a link that did not come from this studio's own consent.
    * Copying only the code would quietly disarm that check. */
   var full = window.location.href;
+
+  /* the page's own name goes with the query, so the Hub can rebuild this address */
+  var page = body.getAttribute('data-open') || '';
+  if (page && get('state')) {
+    var back = new URLSearchParams(window.location.search);
+    back.set('page', page);
+    out.appendChild(el('a', { 'class': 'open', href: 'merkshire-hub://connected?' + back.toString() }, 'Finish in Merkshire Hub'));
+  }
 
   var btn = el('button', { 'class': 'copy', type: 'button' });
   var label = el('span', { 'class': 'label' }, 'Copy for Epic Fury Studio');

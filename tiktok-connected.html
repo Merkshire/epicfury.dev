@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="/home.css?v=4">
-<link rel="stylesheet" href="/doc.css?v=4">
+<link rel="stylesheet" href="/doc.css?v=5">
 <link rel="icon" href="/icon.png">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rv"),setTimeout(function(){if(!document.documentElement.dataset.rvok)document.querySelectorAll(".doc section,.doc .card").forEach(function(c){c.classList.add("in")})},4000)</script>
 </head>
@@ -27,6 +27,7 @@
   <p class="lede" id="lede">Copy the line below and paste it into Epic Fury Studio to finish connecting your account.</p>
 
   <div id="ok">
+    <a class="open" id="open" hidden>Finish in Merkshire Hub</a>
     <div class="code-box card">
       <p class="code-label">Paste this into Epic Fury Studio</p>
       <p class="code-val" id="val">reading…</p>
@@ -76,6 +77,17 @@
     // The app parses the whole URL, so hand over the whole URL.
     var full = location.href;
     document.getElementById("val").textContent = full;
+
+    // The same query, handed to the app on this Mac. An app without the link ignores it.
+    if (q.get("state")) {
+      var back = new URLSearchParams(location.search);
+      back.set("page", "tiktok-connected");
+      var open = document.getElementById("open");
+      open.href = "merkshire-hub://connected?" + back.toString();
+      open.hidden = false;
+      document.getElementById("lede").textContent =
+        "Finish in Merkshire Hub, or copy the line below and paste it into the app.";
+    }
 
     var btn = document.getElementById("copy");
     btn.addEventListener("click", function () {
