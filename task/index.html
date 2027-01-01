@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- (c) 2026 Merkshire and its licensors. All rights reserved. https://epicfury.dev/ai-notice
+     https://epicfury.dev/task/#t_... hands a task link over to the Merkshire Hub app.
+     The id sits after the #, so it is never sent to this site. task.js keeps it that way. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Open in Merkshire Hub</title>
+<meta property="og:title" content="Open in Merkshire Hub">
+<link rel="stylesheet" href="/home.css?v=4">
+<link rel="stylesheet" href="/doc.css?v=5">
+<link rel="icon" href="/icon.png">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="/"><img src="/icon-128.png" alt="">Merkshire Hub</a>
+    <nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+  </div>
+</header>
+<main class="doc">
+  <div id="good" hidden>
+    <h1>This task is in Merkshire Hub</h1>
+    <a class="open" id="open">Open in Merkshire Hub</a>
+    <p id="get">No Merkshire Hub on this Mac? <a href="/download">Download it</a></p>
+    <p id="phone" hidden>Task links open on a Mac.</p>
+  </div>
+  <div id="bad" hidden>
+    <h1>This link doesn’t work</h1>
+    <p>Ask for a new one.</p>
+  </div>
+  <noscript>Turn on JavaScript to open this link.</noscript>
+</main>
+<footer>
+  <span>© 2026 Merkshire</span><span class="sp"></span>
+  <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+</footer>
+<script src="/task/task.js?v=1"></script>
+</body>
+</html>
